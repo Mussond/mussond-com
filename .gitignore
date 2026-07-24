@@ -30,3 +30,6 @@ pnpm-debug.log*
 tests/screenshots/
 test-results/
 playwright-report/
+
+# private planning pointer — never publish to the public repo
+CLAUDE.md
