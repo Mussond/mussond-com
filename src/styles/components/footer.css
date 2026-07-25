@@ -14,10 +14,10 @@
    ============================================ */
 
 .site-footer {
-  margin-top: 6rem;
+  margin-top: var(--space-p24);
   border-top: 3px solid var(--color-action-bg);
   background: var(--color-bg-footer);
-  padding-bottom: 40px;
+  padding-bottom: var(--space-p12);
 }
 
 [data-contrast="high"] .site-footer {
@@ -28,7 +28,7 @@
   /* Board 4a/5a (7.9.3): 96px side padding within the 1220px shell —
      wider than the .container content column (900px), matching the
      board's footer band which spans the full shell width. */
-  padding-inline: 96px;
+  padding-inline: var(--space-p24);
   display: flex;
   flex-direction: column;
 }
@@ -36,14 +36,14 @@
 .footer__nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 72px;
-  padding: 36px 0 32px;
+  gap: var(--space-p16);
+  padding: var(--space-p8) 0 var(--space-p8);
 }
 
 .footer__column {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-p3);
 }
 
 .footer__heading {
@@ -64,7 +64,7 @@
 .footer__list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-p3);
   list-style: none;
   padding: 0;
   margin: 0;
@@ -73,12 +73,12 @@
 .footer__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-p2);
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-text-primary);
   text-decoration: none;
-  padding-block: 0.25rem;
+  padding-block: var(--space-p1);
 }
 
 .footer__link-label {
@@ -138,8 +138,8 @@ html.dark .footer__monogram { color: var(--color-action-bg); }
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  padding-top: 20px;
+  gap: var(--space-p4);
+  padding-top: var(--space-p6);
   border-top: 1.5px solid var(--color-footer-divider);
 }
 
@@ -147,7 +147,7 @@ html.dark .footer__monogram { color: var(--color-action-bg); }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: var(--space-p6);
 }
 
 .footer__strapline,
@@ -160,7 +160,7 @@ html.dark .footer__monogram { color: var(--color-action-bg); }
 .footer__status {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-p2);
   margin: 0;
   font-size: var(--text-sm);
   font-weight: 600;
@@ -209,16 +209,16 @@ html.dark .footer__status-dot {
 
 @media (max-width: 800px) {
   .footer {
-    padding-inline: 48px;
+    padding-inline: var(--space-p12);
   }
 
   .footer__nav {
-    gap: 2rem;
+    gap: var(--space-p8);
   }
 }
 
 @media (max-width: 480px) {
   .footer {
-    padding-inline: 24px;
+    padding-inline: var(--space-p6);
   }
 }

@@ -108,8 +108,8 @@
 .page-eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  margin: 0 0 0.75rem;
+  gap: var(--space-p3);
+  margin: 0 0 var(--space-p3);
   font-size: var(--text-sm);
   font-weight: 600;
   text-transform: uppercase;

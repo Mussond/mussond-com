@@ -13,14 +13,14 @@
    ============================================ */
 
 .case-study__header {
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-p12);
 }
 
 .case-study__eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  margin: 0 0 0.75rem;
+  gap: var(--space-p3);
+  margin: 0 0 var(--space-p3);
   font-size: var(--text-sm);
   font-weight: 600;
   text-transform: uppercase;
@@ -45,17 +45,17 @@
 }
 
 .case-study__lede {
-  margin: 1rem 0 0;
+  margin: var(--space-p4) 0 0;
   color: var(--color-text-secondary);
   max-width: 52ch;
 }
 
 .case-study__header .card__tags {
-  margin-top: 1.25rem;
+  margin-top: var(--space-p6);
 }
 
 .case-study__updated {
-  margin: 1rem 0 0;
+  margin: var(--space-p4) 0 0;
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
@@ -66,9 +66,9 @@
 
 .case-study__stats {
   display: flex;
-  gap: 14px;
+  gap: var(--space-p4);
   flex-wrap: wrap;
-  margin: 3rem 0 0;
+  margin: var(--space-p12) 0 0;
 }
 
 .case-study__stat {
@@ -76,8 +76,8 @@
   min-width: 8rem;
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.25rem;
-  padding: 1.375rem 1.75rem;
+  gap: var(--space-p1);
+  padding: var(--space-p6) var(--space-p8);
   background: var(--color-bg-stat);
   border-radius: var(--radius-r3);
 }
@@ -101,7 +101,7 @@
   width: 100%;
   border-radius: var(--radius-leaf-hero);
   border: 1.5px solid var(--color-border-base);
-  margin: 3rem 0;
+  margin: var(--space-p12) 0;
 }
 
 /* Wider column + more generous vertical rhythm for case studies. */
@@ -110,8 +110,8 @@
 }
 
 .case-study .prose h2 {
-  margin-top: 3.5rem;
-  margin-bottom: 1rem;
+  margin-top: var(--space-p12);
+  margin-bottom: var(--space-p4);
   font-size: var(--text-xl);   /* 32px — h2/stat values (7.1 scale) */
   font-weight: 650;
   letter-spacing: -0.01em;
@@ -123,7 +123,7 @@
   width: 1.5rem;
   height: var(--stroke-2);
   background: var(--color-eyebrow-dash);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-p3);
 }
 
 .case-study .prose a {

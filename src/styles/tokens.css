@@ -155,13 +155,38 @@
      buttons). They don't land on the 4px scale above and shouldn't be
      forced onto it — rounding them would undo the board fidelity
      phase 7B was about. Role-named rather than sized, because that's
-     how they're chosen: a tag takes --pad-tag, not "the small one". */
-  --pad-tag:     6px 14px;   /* tag pill, footer settings chip, small button, code chip */
-  --pad-nav:     8px 18px;   /* header nav pill */
-  --pad-toggle: 10px 14px;   /* DisplayControls v1 segmented label */
-  --pad-button: 13px 30px;   /* primary/secondary button */
+     how they're chosen: a tag takes --pad-tag, not "the small one".
+
+     Each is a -y/-x pair plus a shorthand. The pair exists because
+     .btn--utility compensates its 2px hover border by shaving 1px off
+     each axis (button.css) and the header bar needs a different right
+     inset from its left one — both need to reach a single axis, which a
+     shorthand can't give them. Set the axis values; the shorthand
+     follows. */
+  --pad-tag-y:     6px;
+  --pad-tag-x:    14px;
+  --pad-tag:      var(--pad-tag-y) var(--pad-tag-x);        /* tag pill, footer chip, utility button */
+
+  --pad-nav-y:     8px;
+  --pad-nav-x:    18px;
+  --pad-nav:      var(--pad-nav-y) var(--pad-nav-x);        /* header nav pill, header bar shell */
+
+  --pad-toggle-y: 10px;
+  --pad-toggle-x: 14px;
+  --pad-toggle:   var(--pad-toggle-y) var(--pad-toggle-x);  /* DisplayControls v1 segmented label */
+
+  --pad-button-y: 13px;
+  --pad-button-x: 30px;
+  --pad-button:   var(--pad-button-y) var(--pad-button-x);  /* primary/secondary button */
 
   /* Layout */
+
+  /* The centred outer shell every band insets itself to (board
+     4a/4b/5a/5b, 7.9.3). Referenced by .site-shell, .container's
+     left-offset calc, and the header bar — a literal in three places
+     that all have to agree, so it's a token. */
+  --layout-shell:  1220px;
+  --layout-column:  900px;   /* the narrower content column inside it */
 
   /* SiteHeader's rendered block size (padding-block-start + the glass
      bar's own content height). body's grid-template-rows (base.css)

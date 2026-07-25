@@ -205,7 +205,7 @@ html.dark .display-controls--drawer .display-controls__segment {
 .display-controls--drawer .display-controls__chip {
   flex: 0 0 auto;
   justify-content: flex-start;
-  padding: 0.625rem 0.875rem;
+  padding: var(--pad-toggle);
   border: 0;
   border-bottom: 1px solid var(--color-border-subtle);
   border-radius: 0;
@@ -314,7 +314,7 @@ html.dark .display-controls--drawer .display-controls__segment {
   display: flex;
   align-items: center;
   gap: var(--space-p3);
-  padding: 0.625rem 0.875rem;
+  padding: var(--pad-toggle);
   border: 1px solid var(--color-border-subtle);
   border-bottom: 0;
   cursor: pointer;

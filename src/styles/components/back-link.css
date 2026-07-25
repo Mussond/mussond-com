@@ -4,7 +4,7 @@
 
 .back-link {
   display: inline-block;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-p8);
   font-size: var(--text-sm); /* 14px — board 4b */
   font-weight: 700;
   color: var(--color-text-primary);

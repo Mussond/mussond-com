@@ -14,14 +14,14 @@
 .section-header {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  margin-bottom: 2rem;
+  gap: var(--space-p2);
+  margin-bottom: var(--space-p8);
 }
 
 .section-header__eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: var(--space-p3);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 600;

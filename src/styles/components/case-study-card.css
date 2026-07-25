@@ -217,7 +217,7 @@
 .cs-card__stat {
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.5rem;
+  gap: var(--space-p2);
 }
 
 .cs-card__stat-label {
@@ -325,7 +325,7 @@
   grid-template-columns: 64px 1fr auto;
   align-items: center;
   gap: var(--space-p6);
-  padding: 20px var(--space-p6);
+  padding: var(--space-p6);
   border-radius: var(--radius-leaf-card-alt);
   /* Row's neutral card border (board 4a) differs from the amber-tinted
      --color-border-card used by the featured/secondary cover variants —
@@ -384,7 +384,7 @@
 .cs-card__row-body {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  gap: var(--space-p1);
   min-width: 0;
 }
 

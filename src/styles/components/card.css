@@ -84,7 +84,7 @@
 .card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-p2);
 }
 
 @media (max-width: 800px) {

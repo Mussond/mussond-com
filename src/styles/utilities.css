@@ -11,15 +11,15 @@
    ============================================ */
 
 .site-shell {
-  max-width: 1220px;
+  max-width: var(--layout-shell);
   margin-inline: auto;
 }
 
 .container {
-  max-width: 900px;
+  max-width: var(--layout-column);
   padding-inline: var(--space-p24);
   margin-right: auto;
-  margin-left: max(0px, calc((100% - 1220px) / 2));
+  margin-left: max(0px, calc((100% - var(--layout-shell)) / 2));
 }
 
 @media (max-width: 800px) {

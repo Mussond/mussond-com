@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:spacing": "node scripts/check-spacing.mjs",
     "axe": "playwright test tests/wcag-sweep.spec.ts",
     "axe:ui": "playwright test tests/wcag-sweep.spec.ts --ui",
     "test:contrast": "playwright test tests/contrast-matrix.spec.ts tests/component-states.spec.ts",

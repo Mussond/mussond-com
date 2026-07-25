@@ -8,17 +8,17 @@
 .detail-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 4rem;
-  padding-top: 2rem;
+  gap: var(--space-p4);
+  margin-top: var(--space-p16);
+  padding-top: var(--space-p8);
   border-top: 1px solid var(--color-border-base);
 }
 
 .detail-nav__link {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  padding: 1.25rem 1.5rem;
+  gap: var(--space-p2);
+  padding: var(--space-p6);
   border: 1.5px solid var(--color-border-base);
   border-radius: var(--radius-leaf-card);
   text-decoration: none;

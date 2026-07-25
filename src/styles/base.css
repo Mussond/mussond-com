@@ -9,7 +9,10 @@
 }
 
 html {
-  scroll-padding-top: 100px;
+  /* Clears the sticky header bar when an in-page anchor lands. Derived
+     from the header size rather than restated as a literal, so it can't
+     drift out of step with it. */
+  scroll-padding-top: calc(var(--site-header-block-size) + var(--space-p1));
   background-color: var(--color-bg-base);
 }
 

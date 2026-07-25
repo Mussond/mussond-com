@@ -11,11 +11,16 @@
    variant) is untouched, still used by the Rule of 3 guide.
    ============================================ */
 
+/* p8, not p12: the label plus three groups measure 919px and the footer's
+   content column is 1028px, so anything above a 36px gap wraps Flourish
+   onto a second row. It was already wrapping at the old 40px — this
+   component is specified as a single inline row (board 4a/5a), so 32px
+   restores that. flex-wrap stays as the narrow-viewport fallback. */
 .display-controls-v2 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 40px;
+  gap: var(--space-p8);
 }
 
 /* .site-footer has no padding-top of its own, so this is the only inset
@@ -37,7 +42,7 @@
 .display-controls-v2__group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-p3);
   min-width: 0;
   border: 0;
   padding: 0;
@@ -55,17 +60,19 @@
 .display-controls-v2__options {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-p1);
 }
 
-/* Unselected chip: borderless text, growing amber underline sitting
-   under the label (14px inset each side, matching the 14px horizontal
-   padding), radius flips on hover — same leaf mechanic as nav/cards. */
+/* Unselected chip: borderless text, growing amber underline inset to sit
+   under the label rather than the whole pill, radius flips on hover —
+   same leaf mechanic as nav/cards. The inset is --pad-tag-x on each side,
+   so it tracks the chip's own horizontal padding instead of restating it
+   as a literal that could drift out of step. */
 .display-controls-v2__chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: var(--space-p2);
+  padding: var(--pad-tag);
   border-radius: var(--radius-leaf-chip);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -73,14 +80,14 @@
   cursor: pointer;
   background-image: linear-gradient(var(--color-link-underline), var(--color-link-underline));
   background-size: 0% 2px;
-  background-position: 14px calc(100% - 4px);
+  background-position: var(--pad-tag-x) calc(100% - 4px);
   background-repeat: no-repeat;
   transition: background-size var(--hover-underline-duration) var(--hover-underline-easing),
               border-radius 250ms var(--motion-leaf-easing);
 }
 
 .display-controls-v2__chip:hover {
-  background-size: calc(100% - 28px) 2px;
+  background-size: calc(100% - (2 * var(--pad-tag-x))) 2px;
   border-radius: var(--radius-leaf-chip-flip);
 }
 
