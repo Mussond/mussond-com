@@ -57,10 +57,6 @@ const updatedLabel = study.data.updatedAt?.toLocaleDateString('en-GB', {
   month: 'long',
   year: 'numeric',
 });
-const coverStyle = cover
-  ? `--card-bg: var(--cover-${cover.slug}-bg); --card-fg: var(--cover-${cover.slug}-fg)`
-  : undefined;
-const tileLabel = cover?.tag ?? cover?.brand?.slice(0, 3).toUpperCase();
 ---
 
 <Layout title={`${study.data.title} — Dave Musson`} description={study.data.description}>
@@ -69,18 +65,11 @@ const tileLabel = cover?.tag ?? cover?.brand?.slice(0, 3).toUpperCase();
     <BackLink href={backHref} label={backLabel} />
 
     <header class="case-study__header">
-      <div class:list={['case-study__intro', { 'case-study__intro--cover': cover }]}>
-        {cover && (
-          <span class="case-study__tile" style={coverStyle} aria-hidden="true">{tileLabel}</span>
-        )}
-        <div class="case-study__intro-body">
-          <p class="case-study__eyebrow">{eyebrow}</p>
-          <h1>{study.data.title}</h1>
-          <p class="text-leading case-study__lede">{study.data.description}</p>
-          <TagList tags={study.data.tags} size="pill" />
-          {updatedLabel && <p class="case-study__updated">Last updated {updatedLabel}</p>}
-        </div>
-      </div>
+      <p class="case-study__eyebrow">{eyebrow}</p>
+      <h1>{study.data.title}</h1>
+      <p class="text-leading case-study__lede">{study.data.description}</p>
+      <TagList tags={study.data.tags} size="pill" />
+      {updatedLabel && <p class="case-study__updated">Last updated {updatedLabel}</p>}
 
       {stats && stats.length > 0 && (
         <dl class="case-study__stats">
