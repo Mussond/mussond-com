@@ -66,7 +66,7 @@
   /* Asymmetric by design: the nav pills sit flush to the right edge,
      the wordmark needs air on the left. Right inset 10px -> 12px. */
   padding: var(--space-p2) var(--space-p3) var(--space-p2) var(--space-p4);
-  border-radius: var(--radius-leaf-shell);
+  border-radius: var(--radius-c6);
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
@@ -118,14 +118,14 @@ html.dark[data-contrast="high"] .site-header__bar {
   flex-shrink: 0;
   width: 38px;
   height: 38px;
-  border-radius: var(--radius-leaf-mark);
+  border-radius: var(--radius-c4);
   background: var(--color-action-bg);
   color: var(--color-action-text);
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing);
 }
 
 .site-header__logo:hover .site-header__logo-mark {
-  border-radius: var(--radius-leaf-mark-flip);
+  border-radius: var(--radius-c4-flip);
 }
 
 /* Focus keeps the rest-state mark shape (board 5c "Logo mark": the
@@ -162,7 +162,7 @@ html.dark[data-contrast="high"] .site-header__bar {
   align-items: center;
   gap: var(--space-p2);
   padding: var(--space-p2) var(--space-p4);
-  border-radius: var(--radius-leaf-nav);
+  border-radius: var(--radius-c4);
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-text-primary);
@@ -287,7 +287,7 @@ html.light[data-contrast="high"] .site-header__nav-link[aria-current="page"]::be
 
 @media (forced-colors: active) {
   .site-header__logo:hover .site-header__logo-mark {
-    border-radius: var(--radius-leaf-mark);
+    border-radius: var(--radius-c4);
   }
 }
 

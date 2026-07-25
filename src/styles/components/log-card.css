@@ -34,7 +34,7 @@
   width: 100%;
   padding: var(--space-p6);
   border: 1.5px solid var(--color-border-base);
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
   background: var(--color-bg-card);
   text-decoration: none;
   color: inherit;
@@ -44,14 +44,14 @@
 }
 
 .log-card-list > li:nth-child(even) .log-card {
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 .log-card:hover,
 .log-card:focus-visible {
   text-decoration: none;
   border-color: var(--color-border-hover);
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -64,7 +64,7 @@
 
 .log-card-list > li:nth-child(even) .log-card:hover,
 .log-card-list > li:nth-child(even) .log-card:focus-visible {
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
 }
 
 .log-card:focus-visible {
@@ -142,13 +142,13 @@
      matching .cs-card's guard. */
   .log-card:hover,
   .log-card:focus-visible {
-    border-radius: var(--radius-leaf-card);
+    border-radius: var(--radius-c6);
     box-shadow: var(--shadow-card-hover-no-motion);
   }
 
   .log-card-list > li:nth-child(even) .log-card:hover,
   .log-card-list > li:nth-child(even) .log-card:focus-visible {
-    border-radius: var(--radius-leaf-card-flip);
+    border-radius: var(--radius-c6-flip);
   }
 }
 

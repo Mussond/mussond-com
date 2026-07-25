@@ -196,31 +196,37 @@
   --radius-pill: 999px;
   --radius-focus: 0;
 
-  /* Leaf radii (phase 7) — asymmetric corners, alternating diagonal.
-     Each pair has a base and a -flip counterpart (diagonal reversed)
-     for the hover/focus radius-flip interaction (5c). Surface-specific:
-     nav pills, cards (two sizes for alternating sibling cards), the
-     38px header logo mark, and the header bar/button shell (shared
-     shape per the 4a/5a boards — buttons are restyled to it in sprint
-     7.4/7.5).
-     --radius-leaf-logo/-flip (36px 14px) retired 2026-07-25 with the
-     96px case-study brand tile, their only consumer. */
-  --radius-leaf-nav:            20px 8px 20px 8px;
-  --radius-leaf-nav-flip:        8px 20px 8px 20px;
-  --radius-leaf-mark:           19px 9px 19px 9px;
-  --radius-leaf-mark-flip:       9px 19px 9px 19px;
-  --radius-leaf-card:           24px 10px 24px 10px;
-  --radius-leaf-card-flip:      10px 24px 10px 24px;
-  --radius-leaf-card-alt:       28px 14px 28px 14px;
-  --radius-leaf-card-alt-flip:  14px 28px 14px 28px;
-  --radius-leaf-shell:          26px 12px 26px 12px;
-  --radius-leaf-shell-flip:     12px 26px 12px 26px;
-  --radius-leaf-hero:           32px 14px 32px 14px;  /* case-study hero image (board 4b/5b) — static, non-interactive */
-  --radius-leaf-link:           12px 5px 12px 5px;  /* text-link focus shape (board 5c) — back-link, footer link, inline/naked link, global default. Static — focus doesn't flip like hover/nav/card. */
-  --radius-leaf-tag:            14px 7px 14px 7px;  /* case-study header tag pill (board 4b/5b), alternating per sibling */
-  --radius-leaf-tag-flip:        7px 14px 7px 14px;
-  --radius-leaf-chip:           16px 7px 16px 7px;  /* DisplayControlsV2 footer settings chip (board 4a/5a/4b/5b) */
-  --radius-leaf-chip-flip:       7px 16px 7px 16px;
+  /* ── Leaf corners (phase 7) ───────────────────────────────────
+     Asymmetric corners on an alternating diagonal — the site's signature
+     shape. Each has a -flip counterpart (diagonal reversed) driving the
+     hover/focus flip.
+
+     Naming follows the spacing scale: cN where N × 4px = the LARGE
+     corner, and the small corner is always exactly half. So c6 = 24px
+     large, 12px small, and it sits alongside --space-p6. One arithmetic
+     rule covers both scales.
+
+     Four shapes, consolidated 2026-07-25 from nine surface-named pairs
+     (nav 20/8, mark 19/9, card 24/10, card-alt 28/14, shell 26/12,
+     hero 32/14, link 12/5, tag 14/7, chip 16/7). Nine pairs carried
+     differences nobody can perceive — mark and nav were 1px apart — and
+     the names misdescribed their own values: --radius-leaf-card was the
+     small brand tile while the actual card shape was called "-alt",
+     which is how guide rows ended up on the tile's corner.
+
+     Numbered, not role-named, deliberately. A number can't become wrong
+     when a component changes; "card" did.
+
+     The gaps (no c5, no c7) mirror the spacing scale's — the set is
+     meant to be sparse. Don't add a shape for a 2px difference. */
+  --radius-c3:       12px  6px 12px  6px;
+  --radius-c3-flip:   6px 12px  6px 12px;
+  --radius-c4:       16px  8px 16px  8px;
+  --radius-c4-flip:   8px 16px  8px 16px;
+  --radius-c6:       24px 12px 24px 12px;
+  --radius-c6-flip:  12px 24px 12px 24px;
+  --radius-c8:       32px 16px 32px 16px;
+  --radius-c8-flip:  16px 32px 16px 32px;
 
   /* Motion */
   --transition-base: all 0.3s cubic-bezier(0.8, 0.04, 0.4, 1);

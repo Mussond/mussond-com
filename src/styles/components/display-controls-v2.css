@@ -11,16 +11,17 @@
    variant) is untouched, still used by the Rule of 3 guide.
    ============================================ */
 
-/* p8, not p12: the label plus three groups measure 919px and the footer's
-   content column is 1028px, so anything above a 36px gap wraps Flourish
-   onto a second row. It was already wrapping at the old 40px — this
-   component is specified as a single inline row (board 4a/5a), so 32px
-   restores that. flex-wrap stays as the narrow-viewport fallback. */
+/* This component is specified as a single inline row (board 4a/5a) and
+   the footer's content column is only 1028px, so it lives close to
+   wrapping. The label plus three groups measure ~919px, leaving room for
+   a p6 gap with ~37px spare. Two things keep it there: this gap, and the
+   chips' p3 horizontal padding below — widening either wraps Flourish
+   onto its own row. flex-wrap stays as the narrow-viewport fallback. */
 .display-controls-v2 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-p8);
+  gap: var(--space-p6);
 }
 
 /* .site-footer has no padding-top of its own, so this is the only inset
@@ -66,29 +67,32 @@
 /* Unselected chip: borderless text, growing amber underline inset to sit
    under the label rather than the whole pill, radius flips on hover —
    same leaf mechanic as nav/cards. The inset reads the same token as the
-   chip's own horizontal padding (p4) rather than restating 16px as a
-   literal, so the two can't drift out of step. */
+   chip's own horizontal padding rather than restating it as a literal,
+   so the two can't drift out of step.
+
+   p3 horizontal, not p4: nine chips sit in this row and the extra 4px
+   each is what tips it into wrapping. See the note on the row gap. */
 .display-controls-v2__chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-p2);
-  padding: var(--space-p2) var(--space-p4);
-  border-radius: var(--radius-leaf-chip);
+  padding: var(--space-p2) var(--space-p3);
+  border-radius: var(--radius-c4);
   font-size: var(--text-sm);
   font-weight: 600;
   color: inherit;
   cursor: pointer;
   background-image: linear-gradient(var(--color-link-underline), var(--color-link-underline));
   background-size: 0% 2px;
-  background-position: var(--space-p4) calc(100% - 4px);
+  background-position: var(--space-p3) calc(100% - 4px);
   background-repeat: no-repeat;
   transition: background-size var(--hover-underline-duration) var(--hover-underline-easing),
               border-radius 250ms var(--motion-leaf-easing);
 }
 
 .display-controls-v2__chip:hover {
-  background-size: calc(100% - (2 * var(--space-p4))) 2px;
-  border-radius: var(--radius-leaf-chip-flip);
+  background-size: calc(100% - (2 * var(--space-p3))) 2px;
+  border-radius: var(--radius-c4-flip);
 }
 
 /* Selected chip: solid ink pill, no underline mechanic, amber dot
@@ -101,7 +105,7 @@
 }
 
 .display-controls-v2__chip:has(input:checked):hover {
-  border-radius: var(--radius-leaf-chip);
+  border-radius: var(--radius-c4);
 }
 
 .display-controls-v2__chip:has(input:checked)::before {
@@ -132,7 +136,7 @@
 .display-controls-v2__chip:has(input:focus-visible) {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-leaf-chip);
+  border-radius: var(--radius-c4);
 }
 
 @media (prefers-reduced-motion: reduce) {

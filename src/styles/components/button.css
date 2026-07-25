@@ -16,7 +16,7 @@
   justify-content: center;
   padding: var(--space-p3) var(--space-p8);
   border: 1.5px solid transparent;
-  border-radius: var(--radius-leaf-shell);
+  border-radius: var(--radius-c6);
   background: var(--color-action-bg);
   color: var(--color-action-text);
   font-family: var(--font-sans);
@@ -84,7 +84,7 @@
 .btn:hover,
 .btn:active {
   border-color: var(--color-border-hover);
-  border-radius: var(--radius-leaf-shell-flip);
+  border-radius: var(--radius-c6-flip);
   text-decoration: none;
 }
 
@@ -99,7 +99,7 @@
 .btn:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-leaf-shell-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 /* ============================================

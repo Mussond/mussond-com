@@ -20,7 +20,7 @@
   grid-template-columns: 160px 1fr;
   gap: var(--space-p8);
   border: 1.5px solid var(--color-border-base);
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
   background: var(--color-bg-card);
   overflow: hidden;
   text-decoration: none;
@@ -43,18 +43,18 @@
 .card:hover {
   border-color: var(--color-border-hover);
   border-width: var(--stroke-2);
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-radius: var(--radius-c8-flip);
   box-shadow: var(--shadow-card-hover);
 }
 
 /* The outline and offset are declared here rather than inherited from
-   base.css's `a:focus-visible`, which also forces --radius-leaf-link
+   base.css's `a:focus-visible`, which also forces --radius-c3
    (the 12px/5px text-link shape) — on a card that overrode the leaf
    radius with a text-link one for the duration of the focus. */
 .card:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -137,7 +137,7 @@
 
   .card:hover,
   .card:focus-visible {
-    border-radius: var(--radius-leaf-card-alt);
+    border-radius: var(--radius-c8);
     box-shadow: var(--shadow-card-hover-no-motion);
   }
 }

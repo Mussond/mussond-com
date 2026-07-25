@@ -99,7 +99,7 @@
 
 .case-study__hero {
   width: 100%;
-  border-radius: var(--radius-leaf-hero);
+  border-radius: var(--radius-c8);
   border: 1.5px solid var(--color-border-base);
   margin: var(--space-p12) 0;
 }

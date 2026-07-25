@@ -33,7 +33,7 @@
   position: relative;
   display: grid;
   border: 1.5px solid var(--color-border-card);
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
   background: var(--color-bg-card);
   overflow: hidden;
   text-decoration: none;
@@ -53,7 +53,7 @@
   text-decoration: none;
   border-color: var(--color-border-hover);
   border-width: var(--stroke-2);
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-radius: var(--radius-c8-flip);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -264,25 +264,25 @@
 @media (prefers-reduced-motion: reduce) {
   /* No radius-flip motion — keyline + broader shadow carry the lift */
   .cs-card:hover {
-    border-radius: var(--radius-leaf-card-alt);
+    border-radius: var(--radius-c8);
     box-shadow: var(--shadow-card-hover-no-motion);
   }
 
   /* Row's even items rest at the flipped radius already — keep it
      on hover too, rather than snapping to the odd-item default above. */
   .cs-card-row-list > .cs-card--row:nth-child(even):hover {
-    border-radius: var(--radius-leaf-card-alt-flip);
+    border-radius: var(--radius-c8-flip);
   }
 
   /* Pin the tile at its rest diagonal for the same reason. */
   .cs-card-row-list > .cs-card--row:hover .cs-card__row-tile,
   .cs-card-row-list > .cs-card--row:focus-visible .cs-card__row-tile {
-    border-radius: var(--radius-leaf-card);
+    border-radius: var(--radius-c6);
   }
 
   .cs-card-row-list > .cs-card--row:nth-child(even):hover .cs-card__row-tile,
   .cs-card-row-list > .cs-card--row:nth-child(even):focus-visible .cs-card__row-tile {
-    border-radius: var(--radius-leaf-card-flip);
+    border-radius: var(--radius-c6-flip);
   }
 }
 
@@ -326,7 +326,7 @@
   align-items: center;
   gap: var(--space-p6);
   padding: var(--space-p6);
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
   /* Row's neutral card border (board 4a) differs from the amber-tinted
      --color-border-card used by the featured/secondary cover variants —
      override locally rather than touching the shared token. */
@@ -334,17 +334,17 @@
 }
 
 .cs-card-row-list > .cs-card--row:nth-child(even) {
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-radius: var(--radius-c8-flip);
 }
 
 .cs-card-row-list > .cs-card--row:hover,
 .cs-card-row-list > .cs-card--row:focus-visible {
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-radius: var(--radius-c8-flip);
 }
 
 .cs-card-row-list > .cs-card--row:nth-child(even):hover,
 .cs-card-row-list > .cs-card--row:nth-child(even):focus-visible {
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
 }
 
 /* The tile morphs with its card — at rest it sits on the same diagonal
@@ -354,7 +354,7 @@
 .cs-card__row-tile {
   width: 64px;
   height: 64px;
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing);
   background: var(--card-bg, var(--color-bg-base));
   color: var(--card-fg, var(--color-text-primary));
@@ -368,17 +368,17 @@
 }
 
 .cs-card-row-list > .cs-card--row:nth-child(even) .cs-card__row-tile {
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 .cs-card-row-list > .cs-card--row:hover .cs-card__row-tile,
 .cs-card-row-list > .cs-card--row:focus-visible .cs-card__row-tile {
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 .cs-card-row-list > .cs-card--row:nth-child(even):hover .cs-card__row-tile,
 .cs-card-row-list > .cs-card--row:nth-child(even):focus-visible .cs-card__row-tile {
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
 }
 
 .cs-card__row-body {

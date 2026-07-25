@@ -107,7 +107,7 @@
 .footer__link:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-leaf-link);
+  border-radius: var(--radius-c3);
 }
 
 /* Monogram — not on the board, but Dave wants it kept (decision 3).
@@ -198,7 +198,7 @@ html.dark .footer__status-dot {
 .footer__strapline a:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
-  border-radius: var(--radius-leaf-link);
+  border-radius: var(--radius-c3);
 }
 
 /* ============================================
