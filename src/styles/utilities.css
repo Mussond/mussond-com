@@ -17,41 +17,55 @@
 
 .container {
   max-width: 900px;
-  padding-inline: 96px;
+  padding-inline: var(--space-p24);
   margin-right: auto;
   margin-left: max(0px, calc((100% - 1220px) / 2));
 }
 
 @media (max-width: 800px) {
   .container {
-    padding-inline: 48px;
+    padding-inline: var(--space-p12);
   }
 }
 
 @media (max-width: 480px) {
   .container {
-    padding-inline: 24px;
+    padding-inline: var(--space-p6);
   }
 }
 
 .page-content {
-  padding-block: 6rem 4rem;   /* was: 4rem (both sides) */
+  padding-block: var(--space-p24) var(--space-p16);
 }
 
-.page-content:has(.back-link) {
-  padding-block-start: 2.5rem;   /* 2.5rem + ~1.5rem backlink + 2rem margin ≈ 6rem */
-}
+/* Detail pages open on a back-link instead of straight into an h1, so
+   they take a smaller inset and let the link plus its own margin make up
+   the difference: 32 + ~24 + 32 ≈ the 96px the other pages start at.
 
-.page-intro {
-  margin-top: 1rem;
-  margin-bottom: 2rem;
+   The child combinator matters. As a plain descendant selector this also
+   matched /components, which renders a BackLink as one of its showcase
+   exhibits — so that page started 56px higher than /guides and /logs for
+   no reason, which is what made its spacing look wrong against them. On
+   every real detail page the back-link is a direct child of
+   .page-content (CaseStudyLayout.astro, guides/[id].astro,
+   logs/[id].astro), so tightening this doesn't affect them. */
+.page-content:has(> .back-link) {
+  padding-block-start: var(--space-p8);
 }
 
 /* Homepage preview sections — case studies, guides, logs.
    Same hairline border treatment as .hero-stats in HeroStats.astro. */
 .section-preview {
-  padding-block: 3rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-border-base) 20%, transparent);
+  padding-block: var(--space-p12);
+  border-top: var(--stroke-1) solid color-mix(in srgb, var(--color-border-base) 20%, transparent);
+}
+
+/* The homepage is the only <main> without .page-content, so nothing was
+   setting its bottom inset — it ended on this section's 48px where every
+   other page ends on .page-content's 64px. .section-preview is
+   homepage-only, so scoping the fix to its last instance is enough. */
+.section-preview:last-child {
+  padding-block-end: var(--space-p16);
 }
 
 /* Leading text */

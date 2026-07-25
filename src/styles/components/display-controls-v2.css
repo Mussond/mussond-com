@@ -18,8 +18,11 @@
   gap: 40px;
 }
 
+/* .site-footer has no padding-top of its own, so this is the only inset
+   between the 3px amber top border and the chips — 22px had them
+   crowding it. */
 .display-controls-v2--footer {
-  padding: 22px 0;
+  padding-block: var(--space-p8);
   border-bottom: 1.5px solid var(--color-footer-divider);
 }
 
