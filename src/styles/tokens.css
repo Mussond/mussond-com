@@ -120,20 +120,46 @@
 }
 
 :root {
-  /* Spacing — mirrors Figma Spacing collection exactly.
-     Token names match spacing/pN in Figma; values in rem with px reference comments.
-     p05=2px  p1=4px  p2=8px  p3=12px  p4=16px  p6=24px
-     p8=32px  p14=56px  p20=80px  p28=112px */
-  --space-p05:  0.125rem; /*   2px */
-  --space-p1:   0.25rem;  /*   4px */
-  --space-p2:   0.5rem;   /*   8px */
-  --space-p3:   0.75rem;  /*  12px */
-  --space-p4:   1rem;     /*  16px */
-  --space-p6:   1.5rem;   /*  24px */
-  --space-p8:   2rem;     /*  32px */
-  --space-p14:  3.5rem;   /*  56px */
-  --space-p20:  5rem;     /*  80px */
-  --space-p28:  7rem;     /* 112px */
+  /* ── Spacing ──────────────────────────────────────────────────
+     Naming: pN where N × 4px = the value. Token names match
+     spacing/pN in Figma.
+
+     Nine steps, and every spacing declaration in src/ resolves to one
+     of them — there is no hard-coded padding, margin or gap anywhere
+     (see docs/adr/0004-spacing-scale.md, and the guard grep it
+     documents). Consolidated 2026-07-25 from a scale that offered ten
+     steps while the CSS actually used 28 distinct values, so the scale
+     described nothing.
+
+     Retired in that pass, and deliberately not to be re-added:
+       p05 (2px)   — sub-4px spacing; the one use rounded to p1
+       p14 (56px)  — sat between p12 and p16 doing neither job
+       p20 (80px)  — defined, never used
+       p28 (112px) — defined, never used
+
+     Interactive-control padding is a separate concern and lives in the
+     --pad-* tokens below; don't fold those values into this scale. */
+  --space-p1:   0.25rem;  /*  4px — icon↔label, stacked meta lines */
+  --space-p2:   0.5rem;   /*  8px — intra-element */
+  --space-p3:   0.75rem;  /* 12px — list gaps, column gaps */
+  --space-p4:   1rem;     /* 16px — default element gap */
+  --space-p6:   1.5rem;   /* 24px — component padding */
+  --space-p8:   2rem;     /* 32px — block gap */
+  --space-p12:  3rem;     /* 48px — section gap */
+  --space-p16:  4rem;     /* 64px — page bottom, wide horizontal gaps */
+  --space-p24:  6rem;     /* 96px — page top, shell gutter */
+
+  /* ── Control padding ──────────────────────────────────────────
+     Board-exact padding pairs for interactive controls, lifted
+     straight from the redesign boards (4b/5b for tags, 5c/5a for
+     buttons). They don't land on the 4px scale above and shouldn't be
+     forced onto it — rounding them would undo the board fidelity
+     phase 7B was about. Role-named rather than sized, because that's
+     how they're chosen: a tag takes --pad-tag, not "the small one". */
+  --pad-tag:     6px 14px;   /* tag pill, footer settings chip, small button, code chip */
+  --pad-nav:     8px 18px;   /* header nav pill */
+  --pad-toggle: 10px 14px;   /* DisplayControls v1 segmented label */
+  --pad-button: 13px 30px;   /* primary/secondary button */
 
   /* Layout */
 

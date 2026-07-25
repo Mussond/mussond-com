@@ -7,7 +7,7 @@
    ============================================ */
 
 .stat-block {
-  margin-block: var(--space-p14);
+  margin-block: var(--space-p12);
   padding-top: var(--space-p6);
   border-top: 2px solid var(--color-border-base);
 }
@@ -75,7 +75,7 @@
      Same for the value↔label pair within each item: 8px is fine alongside
      a 64px serif numeral on desktop, snug under the 44px mobile size. */
   .stat-block__list {
-    gap: var(--space-p14);
+    gap: var(--space-p12);
   }
 
   .stat-block__item {
