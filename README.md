@@ -10,7 +10,7 @@ Personal portfolio and writing site for Dave Musson — design systems and acces
 - [Tailwind CSS v4](https://tailwindcss.com) — utility styles
 - Theme: Light | Dark | System
 - Contrast: Low | High | System
-- Flourish: Full | Reduced | Raw
+- Flourish: Full | Minimal | Raw
 - Content collections — case studies, writing, logs
 - Deployed via GitHub Pages
 
@@ -50,9 +50,9 @@ Screenshots are written to `tests/screenshots/[page]/[theme]-[contrast]-[flouris
 
 - `clean` — no axe violations in that state
 - `expected` — violations in Raw flourish; this mode disables the stylesheet entirely, so axe is scoring the bare browser render, not this codebase
-- `unexpected` — violations in Full or Reduced flourish (any contrast); these are real bugs and should be logged as follow-up items
+- `unexpected` — violations in Full or Minimal flourish (any contrast); these are real bugs and should be logged as follow-up items
 
-Raw-flourish failures are never bugs. Full or Reduced failures always are.
+Raw-flourish failures are never bugs. Full or Minimal failures always are.
 
 
 ## Licence
