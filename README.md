@@ -25,9 +25,14 @@ npm run build      # production build to ./dist/
 npm run preview    # preview the build locally
 ```
 
-## Spacing tokens
+## Spacing and corner tokens
 
-Every padding, margin and gap in `src/` resolves to a `--space-*` token. No literals, and no separate family for control padding — buttons, tags, nav pills and chips take spacing steps like everything else. The scale is nine steps, `pN` where N × 4px = the value; the reasoning and the full table are in `tokens.css`.
+One number set, on a ×4 rule.
+
+- **Spacing** — nine steps, `--space-pN` where N × 4px = the value. Every padding, margin and gap in `src/` resolves to one. No literals, and no separate family for control padding: buttons, tags, nav pills and chips take spacing steps like everything else.
+- **Leaf corners** — four shapes, `--radius-cN` where N × 4px is the large corner and the small one is half. Each has a `-flip` for the hover flip.
+
+Full tables and the reasoning are in `tokens.css`.
 
 ```sh
 npm run check:spacing
