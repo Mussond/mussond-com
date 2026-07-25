@@ -217,7 +217,7 @@
 .btn--utility:active {
   border-style: solid;
   border-color: var(--color-action-border);
-  padding: calc(var(--space-p2) - 1px) calc(var(--space-p4) - 1px);
+  padding: calc(var(--space-p2) - var(--stroke-1)) calc(var(--space-p4) - var(--stroke-1));
 }
 
 [data-flourish="full"]:not([data-contrast="high"]) .btn--utility {

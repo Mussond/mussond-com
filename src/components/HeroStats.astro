@@ -39,7 +39,7 @@
   .hero-stats__list {
     display: flex;
     gap: var(--space-p16);
-    margin: 0;
+    margin: var(--space-p0);
     padding-top: var(--space-p8);
     border-top: var(--stroke-1) solid color-mix(in srgb, var(--color-border-base) 20%, transparent);
   }
@@ -47,7 +47,7 @@
   .hero-stats__item {
     display: flex;
     flex-direction: column;
-    margin: 0;
+    margin: var(--space-p0);
   }
 
   .hero-stats__item--wide {
@@ -57,7 +57,7 @@
 
   .hero-stats__label {
     order: 2;
-    margin: var(--space-p1) 0 0;
+    margin-block-start: var(--space-p1);
     /* dt precedes dd in the DOM for correct dl semantics;
        order flips the visual stack so the value reads on top,
        matching board 4a. */
@@ -71,7 +71,7 @@
 
   .hero-stats__value {
     order: 1;
-    margin: 0;
+    margin: var(--space-p0);
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: var(--text-md);

@@ -136,8 +136,21 @@
        p20 (80px)  — defined, never used
        p28 (112px) — defined, never used
 
-     Interactive-control padding is a separate concern and lives in the
-     --pad-* tokens below; don't fold those values into this scale. */
+     Control padding reads from this scale too — buttons, tags, nav pills
+     and chips take steps like everything else. There is no separate
+     padding family; see ADR 0005. */
+  --space-p0:   0px;      /*   0 — a deliberate reset: no spacing here.
+                                 Carries a unit deliberately. A unitless 0
+                                 is fine in a margin shorthand but invalid
+                                 inside max()/calc(), where it silently
+                                 kills the whole declaration — .container's
+                                 left offset is one such use.
+                                 Exists so that "none" is a choice you
+                                 make from the scale rather than a bare
+                                 literal the checker has to forgive.
+                                 Only for resets — if you're zeroing one
+                                 edge of a shorthand, use the longhand
+                                 property instead and say what you mean. */
   --space-p1:   0.25rem;  /*  4px — icon↔label, stacked meta lines */
   --space-p2:   0.5rem;   /*  8px — intra-element */
   --space-p3:   0.75rem;  /* 12px — list gaps, column gaps */

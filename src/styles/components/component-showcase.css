@@ -23,7 +23,7 @@
 .component-meta {
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
-  margin: 0 0 var(--space-p8);
+  margin-block-end: var(--space-p8);
   max-width: 68ch;
 }
 
@@ -61,7 +61,7 @@
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
   max-width: 68ch;
-  margin: 0 0 var(--space-p8);
+  margin-block-end: var(--space-p8);
   padding-left: var(--space-p6);
   list-style: disc;
 }
@@ -71,7 +71,7 @@
 }
 
 .component-showcase {
-  margin-block: 0 var(--space-p8);
+  margin-block-end: var(--space-p8);
   padding: var(--space-p8);
   border: 1px solid var(--color-border-base);
   border-radius: var(--radius-card);
@@ -91,17 +91,17 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
-  margin: var(--space-p6) 0 var(--space-p2);
+  margin-block: var(--space-p6) var(--space-p2);
   width: 100%;
 }
 
 .component-showcase__caption:first-child {
-  margin-top: 0;
+  margin-top: var(--space-p0);
 }
 
 /* Strip the Hero's outer padding inside the showcase frame. */
 .component-showcase .hero {
-  padding-block: 0;
+  padding-block: var(--space-p0);
 }
 
 /* ============================================

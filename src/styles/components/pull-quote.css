@@ -6,12 +6,12 @@
    ============================================ */
 
 .pull-quote {
-  margin: var(--space-p12) 0;
+  margin-block: var(--space-p12);
 }
 
 .pull-quote__text {
-  margin: 0;
-  padding: 0;
+  margin: var(--space-p0);
+  padding: var(--space-p0);
   border: 0;
   font-family: var(--font-sans);
   font-style: italic;
@@ -21,7 +21,7 @@
 }
 
 .pull-quote__text p {
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .pull-quote__cite {

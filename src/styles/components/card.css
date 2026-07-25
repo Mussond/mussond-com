@@ -4,8 +4,8 @@
 
 .card-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
+  padding: var(--space-p0);
+  margin: var(--space-p0);
   display: grid;
   grid-auto-rows: 1fr;
   gap: var(--space-p4);
@@ -66,8 +66,11 @@
   height: 100%;
 }
 
+/* No inline-start padding: the image sits flush against this edge, so
+   the grid gap is the only separation wanted there. */
 .card__content {
-  padding: var(--space-p6) var(--space-p4) var(--space-p6) 0;
+  padding-block: var(--space-p6);
+  padding-inline-end: var(--space-p4);
 }
 
 .card__title {

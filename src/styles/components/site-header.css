@@ -29,7 +29,7 @@
      multi-row-spanning item is excluded from an auto track's own
      content-based sizing pass. */
   grid-row: 1 / -1;
-  padding-block: var(--space-p8) 0;
+  padding-block-start: var(--space-p8);
   /* Shell (7.9.3): 1220px centred, 64px side padding — board 4a/5a
      `padding: 28px 64px 0`. The glass bar below fills this inset area
      rather than centring itself narrower, so the header reads wider
@@ -150,8 +150,8 @@ html.dark[data-contrast="high"] .site-header__bar {
 
 .site-header__nav-list {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: var(--space-p0);
+  padding: var(--space-p0);
   display: flex;
   align-items: center;
   gap: var(--space-p1);

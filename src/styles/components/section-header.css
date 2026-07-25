@@ -29,7 +29,7 @@
   letter-spacing: 0.12em;
   color: var(--color-text-secondary);
   max-width: unset;
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .section-header__eyebrow::before {
@@ -41,7 +41,7 @@
 }
 
 .section-header__heading {
-  margin: 0;
+  margin: var(--space-p0);
   font-size: var(--text-xl);
   font-weight: 650;
   letter-spacing: -0.01em;

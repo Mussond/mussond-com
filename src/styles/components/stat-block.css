@@ -17,8 +17,8 @@
 }
 
 .stat-block__list {
-  margin: 0;
-  padding: 0;
+  margin: var(--space-p0);
+  padding: var(--space-p0);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: var(--space-p8);
@@ -29,12 +29,12 @@
   display: flex;
   flex-direction: column-reverse;
   gap: var(--space-p2);
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .stat-block__label,
 .stat-block__value {
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .stat-block__value {

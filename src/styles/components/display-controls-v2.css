@@ -33,7 +33,7 @@
 }
 
 .display-controls-v2__label {
-  margin: 0;
+  margin: var(--space-p0);
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -46,12 +46,12 @@
   gap: var(--space-p3);
   min-width: 0;
   border: 0;
-  padding: 0;
-  margin: 0;
+  padding: var(--space-p0);
+  margin: var(--space-p0);
 }
 
 .display-controls-v2__legend {
-  padding: 0;
+  padding: var(--space-p0);
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.1em;

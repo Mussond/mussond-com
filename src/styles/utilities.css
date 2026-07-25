@@ -19,7 +19,7 @@
   max-width: var(--layout-column);
   padding-inline: var(--space-p24);
   margin-right: auto;
-  margin-left: max(0px, calc((100% - var(--layout-shell)) / 2));
+  margin-left: max(var(--space-p0), calc((100% - var(--layout-shell)) / 2));
 }
 
 @media (max-width: 800px) {
@@ -79,7 +79,7 @@
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
+  padding: var(--space-p0);
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);

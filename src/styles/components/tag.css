@@ -26,7 +26,7 @@
    Strips the pill (no background, no border, no padding) so the tags
    read as an inline dotted row, same weight as the meta line above. */
 .tag--xs {
-  padding: 0;
+  padding: var(--space-p0);
   background: transparent;
   border: 0;
   font-size: var(--text-xs);
@@ -40,7 +40,7 @@
 
 .card__tags--xs .tag--xs + .tag--xs::before {
   content: "·";
-  margin: 0 var(--space-p1);
+  margin-inline: var(--space-p1);
   opacity: 0.6;
 }
 

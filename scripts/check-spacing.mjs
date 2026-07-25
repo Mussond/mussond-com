@@ -7,16 +7,19 @@
 // Run with `npm run check:spacing`. Exits non-zero on a violation, so it
 // can gate CI.
 //
-// Allowed literals, and why:
-//   0 / 0px  — an explicit zero or a floor inside max(); no scale step
-//              means "nothing", and inventing one would be worse.
-//   1px      — border-width compensation. A control that thickens its
-//              border on hover shaves 1px off its padding to keep its
-//              outer box still (see .btn--utility in button.css). That's
-//              arithmetic against the border, not a spacing choice.
+// There is no allow-list. Every length in a spacing declaration must be a
+// token, including zero — --space-p0 exists so that "no spacing here" is
+// a choice made from the scale rather than a literal the checker forgives.
+// Border-width compensation reads --stroke-1 rather than a bare 1px,
+// which is also more honest: it's compensating a border, so it should
+// reference the border token.
+//
+// Relational units (%, ch, fr, vw) are not values and aren't checked;
+// nor is anything inside a comment, so a comment quoting a board spec
+// verbatim is safe.
 //
 // Anything else is a magic number: add it to the scale or round it onto
-// an existing step.
+// an existing step. See ADR 0006.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -30,8 +33,11 @@ const EXTENSIONS = ['.css', '.astro'];
 
 const SPACING_DECL =
   /(?:padding|margin|gap|row-gap|column-gap)(?:-(?:block|inline|top|right|bottom|left))?(?:-(?:start|end))?\s*:\s*([^;{}]*)/g;
-const LENGTH = /(?<![\w.-])(\d*\.?\d+)(px|rem|em)(?![\w-])/g;
-const ALLOWED = new Set(['0px', '1px']);
+// Two things count as a hard-coded length: a number carrying a length
+// unit, and a bare `0`. Bare non-zero numbers are deliberately ignored —
+// they're multipliers and divisors inside calc(), like the `2` in
+// `calc(100% - (2 * var(--space-p3)))`, not lengths.
+const LENGTH = /(?<![\w.-])(?:\d*\.?\d+(?:px|rem|em)|0(?![\w.%-]))(?![\w-])/g;
 
 function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {
@@ -57,7 +63,6 @@ for (const file of walk(SRC)) {
   lines.forEach((line, index) => {
     for (const [, value] of line.matchAll(SPACING_DECL)) {
       for (const [literal] of value.matchAll(LENGTH)) {
-        if (ALLOWED.has(literal)) continue;
         violations.push({
           file: relative(ROOT, file),
           line: index + 1,
@@ -80,5 +85,5 @@ for (const v of violations) {
   console.error(`    ${v.text}\n`);
 }
 console.error('Use a --space-* step. If none fits, round onto the nearest one.');
-console.error('See docs/adr/0004-spacing-scale.md.');
+console.error('See docs/adr/0006-no-untokenised-values.md.');
 process.exit(1);
