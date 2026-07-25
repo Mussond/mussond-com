@@ -115,8 +115,8 @@
   display: inline-flex;
   align-items: center;
   margin-inline-start: var(--space-p2);
-  /* Not --pad-tag: this is an inline badge inside a heading, not an
-     interactive control, and the control padding would balloon it. */
+  /* Deliberately tighter than an interactive control: this is an inline
+     badge sitting inside a heading. */
   padding: var(--space-p1) var(--space-p2);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-base);

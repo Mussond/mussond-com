@@ -65,14 +65,14 @@
 
 /* Unselected chip: borderless text, growing amber underline inset to sit
    under the label rather than the whole pill, radius flips on hover —
-   same leaf mechanic as nav/cards. The inset is --pad-tag-x on each side,
-   so it tracks the chip's own horizontal padding instead of restating it
-   as a literal that could drift out of step. */
+   same leaf mechanic as nav/cards. The inset reads the same token as the
+   chip's own horizontal padding (p4) rather than restating 16px as a
+   literal, so the two can't drift out of step. */
 .display-controls-v2__chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-p2);
-  padding: var(--pad-tag);
+  padding: var(--space-p2) var(--space-p4);
   border-radius: var(--radius-leaf-chip);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -80,14 +80,14 @@
   cursor: pointer;
   background-image: linear-gradient(var(--color-link-underline), var(--color-link-underline));
   background-size: 0% 2px;
-  background-position: var(--pad-tag-x) calc(100% - 4px);
+  background-position: var(--space-p4) calc(100% - 4px);
   background-repeat: no-repeat;
   transition: background-size var(--hover-underline-duration) var(--hover-underline-easing),
               border-radius 250ms var(--motion-leaf-easing);
 }
 
 .display-controls-v2__chip:hover {
-  background-size: calc(100% - (2 * var(--pad-tag-x))) 2px;
+  background-size: calc(100% - (2 * var(--space-p4))) 2px;
   border-radius: var(--radius-leaf-chip-flip);
 }
 

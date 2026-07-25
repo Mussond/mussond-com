@@ -1,6 +1,8 @@
 // check-spacing — enforces the spacing invariant recorded in
 // docs/adr/0004-spacing-scale.md: every padding/margin/gap value in src/
-// resolves to a --space-* or --pad-* token, never a literal.
+// resolves to a --space-* token, never a literal. That includes control
+// padding: buttons, tags, nav pills and chips take spacing steps like
+// everything else, rather than a padding family of their own.
 //
 // Run with `npm run check:spacing`. Exits non-zero on a violation, so it
 // can gate CI.
@@ -77,6 +79,6 @@ for (const v of violations) {
   console.error(`  ${v.file}:${v.line}  ${v.literal}`);
   console.error(`    ${v.text}\n`);
 }
-console.error('Use a --space-* step, or --pad-* for interactive-control padding.');
+console.error('Use a --space-* step. If none fits, round onto the nearest one.');
 console.error('See docs/adr/0004-spacing-scale.md.');
 process.exit(1);

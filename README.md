@@ -27,7 +27,7 @@ npm run preview    # preview the build locally
 
 ## Spacing tokens
 
-Every padding, margin and gap in `src/` resolves to a token — a `--space-*` step for layout, or a `--pad-*` pair for interactive-control padding. No literals. The scale is nine steps, `pN` where N × 4px = the value; the reasoning and the full table are in `tokens.css`.
+Every padding, margin and gap in `src/` resolves to a `--space-*` token. No literals, and no separate family for control padding — buttons, tags, nav pills and chips take spacing steps like everything else. The scale is nine steps, `pN` where N × 4px = the value; the reasoning and the full table are in `tokens.css`.
 
 ```sh
 npm run check:spacing

@@ -65,7 +65,7 @@
   gap: var(--space-p6);
   /* Asymmetric by design: the nav pills sit flush to the right edge,
      the wordmark needs air on the left. Right inset 10px -> 12px. */
-  padding: var(--pad-nav-y) var(--space-p3) var(--pad-nav-y) var(--pad-nav-x);
+  padding: var(--space-p2) var(--space-p3) var(--space-p2) var(--space-p4);
   border-radius: var(--radius-leaf-shell);
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(20px) saturate(1.5);
@@ -161,7 +161,7 @@ html.dark[data-contrast="high"] .site-header__bar {
   display: inline-flex;
   align-items: center;
   gap: var(--space-p2);
-  padding: var(--pad-nav);
+  padding: var(--space-p2) var(--space-p4);
   border-radius: var(--radius-leaf-nav);
   font-size: var(--text-base);
   font-weight: 600;

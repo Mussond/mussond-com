@@ -14,7 +14,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--pad-button); /* board 5c/5a 13px 30px */
+  padding: var(--space-p3) var(--space-p8);
   border: 1.5px solid transparent;
   border-radius: var(--radius-leaf-shell);
   background: var(--color-action-bg);
@@ -197,7 +197,7 @@
    ============================================ */
 
 .btn--utility {
-  padding: var(--pad-tag);
+  padding: var(--space-p2) var(--space-p4);
   background: transparent;
   border-style: dashed;
   border-color: var(--color-border-base);
@@ -217,7 +217,7 @@
 .btn--utility:active {
   border-style: solid;
   border-color: var(--color-action-border);
-  padding: calc(var(--pad-tag-y) - 1px) calc(var(--pad-tag-x) - 1px);
+  padding: calc(var(--space-p2) - 1px) calc(var(--space-p4) - 1px);
 }
 
 [data-flourish="full"]:not([data-contrast="high"]) .btn--utility {
@@ -226,5 +226,5 @@
 
 [data-contrast="high"] .btn--utility:hover,
 [data-contrast="high"] .btn--utility:active {
-  padding: var(--pad-tag);
+  padding: var(--space-p2) var(--space-p4);
 }

@@ -7,8 +7,8 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  /* Not --pad-tag: this is a decorative text label, not an
-     interactive control, and the control padding would balloon it. */
+  /* Deliberately tighter than the interactive tag variants below: this
+     is a decorative text label, not a control. */
   padding: var(--space-p1) var(--space-p2);
   border-radius: var(--radius-pill);
   background-color: var(--color-bg-tag);
@@ -48,7 +48,7 @@
    Sentence-case, body font, alternating leaf-tag radius per
    sibling — same shape-alternation convention as row cards. */
 .tag--pill {
-  padding: var(--pad-tag); /* board 4b/5b 5px 14px, rounded to the 6px control step */
+  padding: var(--space-p2) var(--space-p4);
   background-color: var(--color-bg-tag-accent);
   border: 0;
   border-radius: var(--radius-leaf-tag);
@@ -81,7 +81,7 @@
   background-size: 0% 2px;
   background-position: 14px calc(100% - 4px);
   background-repeat: no-repeat;
-  padding: var(--pad-tag);
+  padding: var(--space-p2) var(--space-p4);
   border: 0;
   border-radius: var(--radius-leaf-chip);
   color: inherit;
