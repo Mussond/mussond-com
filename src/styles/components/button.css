@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-p3) var(--space-p8);
-  border: 1.5px solid transparent;
+  border: var(--stroke-1-5) solid transparent;
   border-radius: var(--radius-c6);
   background: var(--color-action-bg);
   color: var(--color-action-text);
@@ -37,7 +37,7 @@
   background: var(--color-action-bg-hover);
   border-radius: inherit;
   transform: translateX(-100%);
-  transition: transform 0.25s ease-out 60ms;
+  transition: transform var(--motion-leaf-duration) ease-out var(--motion-delay-short);
 }
 
 .btn:hover::before,
@@ -150,7 +150,7 @@
    5c) — high contrast can't rely on colour alone to show the boundary,
    so restore a visible border on both variants. */
 [data-contrast="high"] .btn {
-  border-width: 2px;
+  border-width: var(--stroke-2);
   border-color: var(--color-action-border);
 }
 

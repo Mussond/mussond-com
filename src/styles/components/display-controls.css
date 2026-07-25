@@ -53,7 +53,7 @@
 }
 
 html.dark .display-controls__segment {
-  background: rgba(33, 33, 32, 0.5);  /* dark sand-surface */
+  background: var(--color-bg-segment-dark);  /* dark sand-surface */
 }
 
 .display-controls__chip {
@@ -85,7 +85,7 @@ html.dark .display-controls__segment {
 .display-controls__chip:not(:has(input:checked)):hover {
   background: var(--color-action-bg-hover-secondary);
   border-color: var(--color-action-border);
-  border-width: 2px;
+  border-width: var(--stroke-2);
   padding: calc(var(--space-p3) - var(--stroke-1));
   font-weight: 600;
   box-shadow: var(--shadow-card-hover);
@@ -190,7 +190,7 @@ html.dark .display-controls__chip:not(:has(input:checked)) {
 .display-controls--drawer .display-controls__segment {
   flex-direction: column;
   background: transparent;
-  border: 1px solid var(--color-border-base);
+  border: var(--stroke-1) solid var(--color-border-base);
   border-radius: var(--radius-r2);
   padding: var(--space-p0);
   gap: var(--space-p0);
@@ -206,7 +206,7 @@ html.dark .display-controls--drawer .display-controls__segment {
   justify-content: flex-start;
   padding: var(--space-p2) var(--space-p4);
   border: 0;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: 0;
 }
 
@@ -314,7 +314,7 @@ html.dark .display-controls--drawer .display-controls__segment {
   align-items: center;
   gap: var(--space-p3);
   padding: var(--space-p2) var(--space-p4);
-  border: 1px solid var(--color-border-subtle);
+  border: var(--stroke-1) solid var(--color-border-subtle);
   border-bottom: 0;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -328,7 +328,7 @@ html.dark .display-controls--drawer .display-controls__segment {
 }
 
 .drawer-controls__option:last-of-type {
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: 0 0 var(--radius-r2) var(--radius-r2);
 }
 
@@ -373,7 +373,7 @@ html.dark .display-controls--drawer .display-controls__segment {
   border: var(--stroke-1) solid var(--color-action-border);
   background: transparent;
   box-sizing: border-box;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
+  transition: background var(--hover-grow-duration) ease, box-shadow var(--hover-grow-duration) ease;
 }
 
 .drawer-controls__option:has(input:checked) {

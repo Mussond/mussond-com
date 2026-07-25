@@ -358,14 +358,20 @@ const repo = 'https://github.com/Mussond/mussond-com/blob/main/src/components';
 
     <!-- ============================================================
          BUTTON ICON TIMING — permanent test space
-         Compares shipped icon-forward behaviour against a faster
-         alternative (100ms ease-out). Neither proposed variant
-         is in button.css — this is motion QA only.
+         Compares shipped icon-forward behaviour against an alternative
+         easing. Neither proposed variant is in button.css — this is
+         motion QA only.
+
+         The alternative's duration used to be a literal 100ms; the
+         token-debt pass (2026-07-25) folded it onto --hover-grow-duration
+         (200ms) rather than adding a token for a one-off demo value, so
+         it now matches the shipped duration and the comparison is
+         easing-only (cubic-bezier vs ease-out at the same 200ms).
          ============================================================ -->
     <h2 id="button-icon-test-heading">Button icon timing <span class="component-tag component-tag--experiment">Experiment</span></h2>
     <p class="component-meta">
       Icon-forward interaction on the secondary button. Shipped behaviour: sweep fill delayed 60ms, icon slides 6px and scales to 1.2× at 200ms <code>cubic-bezier(0.2, 0, 0, 1)</code>.
-      The third button shows an alternative at 100ms <code>ease-out</code> for comparison. Guarded by <code>prefers-reduced-motion</code>.
+      The third button shows an alternative at the same 200ms using <code>ease-out</code> for comparison. Guarded by <code>prefers-reduced-motion</code>.
     </p>
     <div class="component-showcase">
       <div class="component-showcase__row">
@@ -401,7 +407,7 @@ const repo = 'https://github.com/Mussond/mussond-com/blob/main/src/components';
     <style>
       @media (prefers-reduced-motion: no-preference) {
         .btn__icon--fast {
-          transition: translate 100ms ease-out, scale 100ms ease-out;
+          transition: translate var(--hover-grow-duration) ease-out, scale var(--hover-grow-duration) ease-out;
         }
       }
     </style>

@@ -32,7 +32,7 @@
 .cs-card {
   position: relative;
   display: grid;
-  border: 1.5px solid var(--color-border-card);
+  border: var(--stroke-1-5) solid var(--color-border-card);
   border-radius: var(--radius-c8);
   background: var(--color-bg-card);
   overflow: hidden;
@@ -99,7 +99,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 80% at 10% 10%, rgba(255, 255, 255, 0.18), transparent 55%);
+  background: radial-gradient(120% 80% at 10% 10%, var(--color-bloom), transparent 55%);
   pointer-events: none;
 }
 
@@ -128,7 +128,7 @@
   font-family: var(--font-sans);
   font-style: italic;
   font-weight: 400;
-  font-size: 4rem;
+  font-size: var(--text-4xl);
   line-height: 1;
   letter-spacing: -0.02em;
   color: inherit;
@@ -149,11 +149,11 @@
 }
 
 .cs-card--featured .cs-card__image {
-  border-radius: calc(var(--radius-card) - 1px) 0 0 calc(var(--radius-card) - 1px);
+  border-radius: calc(var(--radius-card) - var(--stroke-1-5)) 0 0 calc(var(--radius-card) - var(--stroke-1-5));
 }
 
 .cs-card--secondary .cs-card__image {
-  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  border-radius: calc(var(--radius-card) - var(--stroke-1-5)) calc(var(--radius-card) - var(--stroke-1-5)) 0 0;
   height: 160px;
 }
 
@@ -209,7 +209,7 @@
   gap: var(--space-p2) var(--space-p8);
   margin-block-start: var(--space-p2);
   padding-block-end: var(--space-p2);
-  border-block-end: 1px solid var(--color-border-base);
+  border-block-end: var(--stroke-1) solid var(--color-border-base);
 }
 
 /* DOM order is <dt> (label) then <dd> (value) for semantics.
@@ -295,12 +295,12 @@
   }
 
   .cs-card--featured .cs-card__image {
-    border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+    border-radius: calc(var(--radius-card) - var(--stroke-1-5)) calc(var(--radius-card) - var(--stroke-1-5)) 0 0;
     height: 200px;
   }
 
   .cs-card__year {
-    font-size: 3rem;
+    font-size: var(--text-2xl);
   }
 
   .cs-secondary-grid {

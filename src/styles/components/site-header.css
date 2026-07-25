@@ -67,17 +67,17 @@
      the wordmark needs air on the left. Right inset 10px -> 12px. */
   padding: var(--space-p2) var(--space-p3) var(--space-p2) var(--space-p4);
   border-radius: var(--radius-c6);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--color-glass-light);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 32px rgba(171, 100, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: var(--stroke-1) solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
 }
 
 html.dark .site-header__bar {
-  background: rgba(24, 23, 19, 0.6);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  background: var(--color-glass-dark);
+  border-color: var(--color-glass-border-dark);
+  box-shadow: var(--shadow-glass-dark);
 }
 
 @supports not (backdrop-filter: blur(1px)) {

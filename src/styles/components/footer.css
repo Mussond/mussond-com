@@ -15,13 +15,13 @@
 
 .site-footer {
   margin-top: var(--space-p24);
-  border-top: 3px solid var(--color-action-bg);
+  border-top: var(--stroke-3) solid var(--color-action-bg);
   background: var(--color-bg-footer);
   padding-bottom: var(--space-p12);
 }
 
 [data-contrast="high"] .site-footer {
-  border-top: 3px solid var(--color-border-base);
+  border-top: var(--stroke-3) solid var(--color-border-base);
 }
 
 .footer {
@@ -140,7 +140,7 @@ html.dark .footer__monogram { color: var(--color-action-bg); }
   flex-wrap: wrap;
   gap: var(--space-p4);
   padding-top: var(--space-p6);
-  border-top: 1.5px solid var(--color-footer-divider);
+  border-top: var(--stroke-1-5) solid var(--color-footer-divider);
 }
 
 .footer__meta-right {
