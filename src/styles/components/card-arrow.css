@@ -1,0 +1,63 @@
+/* ============================================
+   CARD ARROW
+   Trailing affordance on the three row-shaped cards (case study row,
+   guide, log). Declared once here rather than three times, so the
+   sweep can't drift between card types.
+
+   The sweep reuses the pattern already proven on .btn__icon
+   (button.css) — translate on the hover-grow easing, gated behind
+   prefers-reduced-motion. It deliberately omits the button's `scale`:
+   these arrows sit in a fixed grid track next to the card's meta text,
+   where growing the glyph reads as a wobble rather than a nudge.
+
+   Colour lifts to primary on hover/focus in every motion mode, so the
+   arrow still responds for reduced-motion users who get no translate.
+   ============================================ */
+
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  transition: translate var(--hover-grow-duration) var(--hover-grow-easing),
+              color     var(--hover-grow-duration) var(--hover-grow-easing);
+}
+
+.card-arrow svg {
+  display: block;
+}
+
+.cs-card--row:hover  .card-arrow,
+.cs-card--row:focus-visible .card-arrow,
+.guide-card:hover    .card-arrow,
+.guide-card:focus-visible   .card-arrow,
+.log-card:hover      .card-arrow,
+.log-card:focus-visible     .card-arrow {
+  color: var(--color-text-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-card--row:hover  .card-arrow,
+  .cs-card--row:focus-visible .card-arrow,
+  .guide-card:hover    .card-arrow,
+  .guide-card:focus-visible   .card-arrow,
+  .log-card:hover      .card-arrow,
+  .log-card:focus-visible     .card-arrow {
+    translate: 6px 0;
+  }
+
+  /* External links travel the way their glyph points. */
+  .log-card:hover  .card-arrow--external,
+  .log-card:focus-visible .card-arrow--external {
+    translate: 4px -4px;
+  }
+}
+
+/* ── Forced colours ─────────────────────────────────────────────
+   currentColor already resolves to the system link/text colour;
+   only the movement needs suppressing. */
+
+@media (forced-colors: active) {
+  .card-arrow {
+    translate: none;
+  }
+}

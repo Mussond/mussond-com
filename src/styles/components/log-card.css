@@ -1,8 +1,14 @@
 /* ============================================
    LOG CARD — row
    Same treatment as GuideCard: bordered leaf-radius row, title
-   +description | year trailing, alternating leaf-card/leaf-card-flip,
-   amber keyline + radius-flip on hover/focus, active scale 0.99.
+   +description | year | arrow trailing, alternating
+   leaf-card/leaf-card-flip, amber keyline + radius-flip on hover/focus,
+   active scale 0.99.
+
+   The off-site cue used to be an inline SVG inside the heading
+   (.log-card__external-icon); it now renders as the trailing CardArrow's
+   external variant, so all three row-card types put their affordance in
+   the same place. See components/card-arrow.css.
    ============================================ */
 
 /* ── Feed wrapper ───────────────────────────────────────────── */
@@ -21,7 +27,8 @@
 .log-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* body | meta | arrow — meta is conditional, the arrow always renders */
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: var(--space-p6);
   width: 100%;
@@ -79,20 +86,6 @@
   color: var(--color-text-secondary);
   line-height: 1.5;
   margin: 0;
-}
-
-/* ── External icon ──────────────────────────────────────────── */
-
-.log-card__external-icon {
-  display: inline-flex;
-  align-items: center;
-  vertical-align: middle;
-  margin-inline-start: 0.3em;
-  translate: 0 -0.1em;
-}
-
-.log-card__external-icon svg {
-  display: block;
 }
 
 /* ── Meta — year ────────────────────────────────────────────── */
@@ -162,8 +155,20 @@
 /* ── Responsive ─────────────────────────────────────────────── */
 
 @media (max-width: 720px) {
+  /* Body spans a full row; meta and arrow share the row beneath it
+     rather than stacking into three rows. justify-self keeps the arrow
+     right-aligned even on the cards that render no year. */
   .log-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
     row-gap: var(--space-p2);
+  }
+
+  .log-card__body {
+    grid-column: 1 / -1;
+  }
+
+  .log-card .card-arrow {
+    grid-column: -2;
+    justify-self: end;
   }
 }

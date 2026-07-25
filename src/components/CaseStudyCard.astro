@@ -1,5 +1,6 @@
 ---
 import TagList from './TagList.astro';
+import CardArrow from './CardArrow.astro';
 
 interface Stat {
   label: string;
@@ -61,7 +62,12 @@ const coverStyle = hasCover ? `--card-bg: var(--cover-${slug}-bg); --card-fg: va
       <Heading class="cs-card__row-title">{rowTitle}</Heading>
       {tags.length > 0 && <span class="cs-card__row-meta">{tags.join(' · ')}</span>}
     </span>
-    {year && <span class="cs-card__row-year">{year} →</span>}
+    {year && (
+      <span class="cs-card__row-trail">
+        <span class="cs-card__row-year">{year}</span>
+        <CardArrow />
+      </span>
+    )}
   </a>
 ) : (
   <a

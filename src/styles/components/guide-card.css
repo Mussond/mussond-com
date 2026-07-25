@@ -23,7 +23,8 @@
 .guide-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* body | meta | arrow — meta is conditional, the arrow always renders */
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: var(--space-p6);
   width: 100%;
@@ -150,8 +151,20 @@
 /* ── Responsive ─────────────────────────────────────────────── */
 
 @media (max-width: 720px) {
+  /* Body spans a full row; meta and arrow share the row beneath it
+     rather than stacking into three rows. justify-self keeps the arrow
+     right-aligned even on the cards that render no meta line. */
   .guide-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
     row-gap: var(--space-p2);
+  }
+
+  .guide-card__body {
+    grid-column: 1 / -1;
+  }
+
+  .guide-card .card-arrow {
+    grid-column: -2;
+    justify-self: end;
   }
 }

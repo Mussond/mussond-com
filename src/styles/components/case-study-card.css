@@ -368,6 +368,15 @@
   color: var(--color-text-secondary);
 }
 
+/* Year and arrow share one grid track so the year holds still while the
+   arrow sweeps (card-arrow.css) — putting them in separate tracks would
+   have the arrow's translate shunt the year leftward. */
+.cs-card__row-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-p2);
+}
+
 .cs-card__row-year {
   font-size: var(--text-sm);
   font-weight: 700;
@@ -386,7 +395,9 @@
     height: 48px;
   }
 
-  .cs-card__row-year {
+  /* No hover on touch, and no third grid track at this width — the
+     year and its arrow both drop. */
+  .cs-card__row-trail {
     display: none;
   }
 }
