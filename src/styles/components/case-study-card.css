@@ -39,14 +39,20 @@
   text-decoration: none;
   color: inherit;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
-              border-color var(--hover-grow-duration) var(--hover-grow-easing);
+              border-color var(--hover-grow-duration) var(--hover-grow-easing),
+              border-width var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
 /* Keyline + shape flip on hover (board 5c "Card row"); focus keeps
-   the rest-state border/radius, outline alone carries the signal. */
+   the rest-state border/radius, outline alone carries the signal.
+   The keyline also thickens 1.5px → 2px. box-sizing: border-box
+   (base.css) means the card's outer box doesn't move — only its content
+   box shrinks 0.5px per side, which is imperceptible and, crucially,
+   can't nudge neighbouring rows. */
 .cs-card:hover {
   text-decoration: none;
   border-color: var(--color-border-hover);
+  border-width: var(--stroke-2);
   border-radius: var(--radius-leaf-card-alt-flip);
   box-shadow: var(--shadow-card-hover);
 }
@@ -267,6 +273,17 @@
   .cs-card-row-list > .cs-card--row:nth-child(even):hover {
     border-radius: var(--radius-leaf-card-alt-flip);
   }
+
+  /* Pin the tile at its rest diagonal for the same reason. */
+  .cs-card-row-list > .cs-card--row:hover .cs-card__row-tile,
+  .cs-card-row-list > .cs-card--row:focus-visible .cs-card__row-tile {
+    border-radius: var(--radius-leaf-card);
+  }
+
+  .cs-card-row-list > .cs-card--row:nth-child(even):hover .cs-card__row-tile,
+  .cs-card-row-list > .cs-card--row:nth-child(even):focus-visible .cs-card__row-tile {
+    border-radius: var(--radius-leaf-card-flip);
+  }
 }
 
 /* ── Responsive ──────────────────────────────────────────────── */
@@ -330,10 +347,15 @@
   border-radius: var(--radius-leaf-card-alt);
 }
 
+/* The tile morphs with its card — at rest it sits on the same diagonal
+   as the card's own leaf, and on hover/focus it flips alongside it, so
+   the two shapes read as one gesture rather than a static square inside
+   a moving frame. */
 .cs-card__row-tile {
   width: 64px;
   height: 64px;
   border-radius: var(--radius-leaf-card);
+  transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing);
   background: var(--card-bg, var(--color-bg-base));
   color: var(--card-fg, var(--color-text-primary));
   display: inline-flex;
@@ -347,6 +369,16 @@
 
 .cs-card-row-list > .cs-card--row:nth-child(even) .cs-card__row-tile {
   border-radius: var(--radius-leaf-card-flip);
+}
+
+.cs-card-row-list > .cs-card--row:hover .cs-card__row-tile,
+.cs-card-row-list > .cs-card--row:focus-visible .cs-card__row-tile {
+  border-radius: var(--radius-leaf-card-flip);
+}
+
+.cs-card-row-list > .cs-card--row:nth-child(even):hover .cs-card__row-tile,
+.cs-card-row-list > .cs-card--row:nth-child(even):focus-visible .cs-card__row-tile {
+  border-radius: var(--radius-leaf-card);
 }
 
 .cs-card__row-body {

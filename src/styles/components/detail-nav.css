@@ -24,7 +24,8 @@
   text-decoration: none;
   color: inherit;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
-              border-color var(--hover-grow-duration) var(--hover-grow-easing);
+              border-color var(--hover-grow-duration) var(--hover-grow-easing),
+              border-width var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
 .detail-nav__link--next {
@@ -38,6 +39,12 @@
 .detail-nav__link:focus-visible {
   border-color: var(--color-border-hover);
   text-decoration: none;
+}
+
+/* Hover thickens the keyline; focus leaves it to the outline. Matches
+   the row cards — see case-study-card.css. */
+.detail-nav__link:hover {
+  border-width: var(--stroke-2);
 }
 
 .detail-nav__link--prev:hover,

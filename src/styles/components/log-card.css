@@ -39,7 +39,8 @@
   text-decoration: none;
   color: inherit;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
-              border-color var(--hover-grow-duration) var(--hover-grow-easing);
+              border-color var(--hover-grow-duration) var(--hover-grow-easing),
+              border-width var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
 .log-card-list > li:nth-child(even) .log-card {
@@ -51,6 +52,14 @@
   text-decoration: none;
   border-color: var(--color-border-hover);
   border-radius: var(--radius-leaf-card-flip);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Hover thickens the keyline; focus leaves it alone because the 3px
+   outline is already carrying that signal. box-sizing: border-box means
+   the outer box holds still — see case-study-card.css. */
+.log-card:hover {
+  border-width: var(--stroke-2);
 }
 
 .log-card-list > li:nth-child(even) .log-card:hover,
@@ -117,6 +126,7 @@
 [data-contrast="high"] .log-card:focus-visible {
   border-color: var(--color-focus-ring);
   outline-color: var(--color-focus-ring);
+  box-shadow: none;
 }
 
 /* ── Motion guard ───────────────────────────────────────────── */
@@ -128,9 +138,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* No radius-flip motion — keyline + broader shadow carry the lift,
+     matching .cs-card's guard. */
   .log-card:hover,
   .log-card:focus-visible {
     border-radius: var(--radius-leaf-card);
+    box-shadow: var(--shadow-card-hover-no-motion);
   }
 
   .log-card-list > li:nth-child(even) .log-card:hover,
