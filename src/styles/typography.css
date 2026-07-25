@@ -43,7 +43,7 @@
   font-family: var(--font-sans);
   font-weight: 400;
   font-style: italic;
-  font-size: var(--text-3xl);     /* 64px — quote/xl */
+  font-size: var(--text-3xl);     /* 54px — quote/xl */
   line-height: 64px;
   letter-spacing: -1px;
 }
@@ -52,7 +52,7 @@
   font-family: var(--font-sans);
   font-weight: 400;
   font-style: italic;
-  font-size: 1.625rem;            /* 26px — quote/md (one-off, no scale token) */
+  font-size: var(--text-md);      /* 22px — quote/md, rounded from a 26px one-off */
   line-height: 34px;
   letter-spacing: 0;
 }
@@ -62,7 +62,7 @@
 .text-body {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 1.125rem;            /* 18px — body/root (matches body base) */
+  font-size: var(--text-base);    /* 18px — body/root (matches body base) */
   line-height: 29px;
   letter-spacing: 0;
 }

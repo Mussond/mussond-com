@@ -30,7 +30,7 @@
 
 .content-header .content-meta {
   margin-top: var(--space-p3);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
 
@@ -45,14 +45,14 @@
 }
 
 .prose h2 {
-  font-size: 2.1875rem;
+  font-size: var(--text-xl);
   font-weight: 500;
   margin-top: var(--space-p12);
   margin-bottom: var(--space-p4);
 }
 
 .prose h3 {
-  font-size: 1.5625rem;
+  font-size: var(--text-md);
   font-weight: 500;
   margin-top: var(--space-p8);
   margin-bottom: var(--space-p3);
@@ -101,7 +101,7 @@
   width: 100%;
   border-collapse: collapse;
   margin-bottom: var(--space-p6);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .prose th,

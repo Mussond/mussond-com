@@ -74,7 +74,7 @@
 }
 
 .card__title {
-  font-size: 1.5625rem;
+  font-size: var(--text-md);
   font-weight: 500;
   margin-bottom: var(--space-p2);
 }

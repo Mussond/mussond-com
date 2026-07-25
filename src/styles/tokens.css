@@ -115,8 +115,9 @@
   --text-base:  1.125rem;  /* 18px — body/UI */
   --text-md:    1.375rem;  /* 22px — lead/card titles */
   --text-xl:    2rem;      /* 32px — h2/stat values */
-  --text-2xl:   2.75rem;   /* 44px — case-study h1 */
-  --text-3xl:   3.375rem;  /* 54px — home h1 */
+  --text-2xl:   2.75rem;   /* 44px — global h1, case-study h1, hero h1 (mobile) */
+  --text-3xl:   3.375rem;  /* 54px — home h1 (desktop) */
+  --text-4xl:   4rem;      /* 64px — case-study card year (homepage, case-studies index) */
 }
 
 :root {
