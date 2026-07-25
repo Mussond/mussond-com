@@ -121,8 +121,7 @@
 
 :root {
   /* ── Spacing ──────────────────────────────────────────────────
-     Naming: pN where N × 4px = the value. Token names match
-     spacing/pN in Figma.
+     Naming: pN where N × 4px = the value.
 
      Nine steps, and every spacing declaration in src/ resolves to one
      of them — there is no hard-coded padding, margin or gap anywhere
@@ -280,14 +279,14 @@
   --hover-underline-duration:  200ms;
   --hover-underline-easing:    ease;
 
-  /* Card hover shadow — Figma node 23:2655 (grow-hover effect).
+  /* Card hover shadow.
      Tight, low-offset drop shadow that pairs with the grow scale.
      Reduced-motion fallback uses a broader shadow + title underline
      (see card.css) so the lift remains perceptible without movement. */
   --shadow-card-hover:           0 1px 2px 0 rgba(52, 21, 0, 0.4);
   --shadow-card-hover-no-motion: 0 2px 8px 0 rgba(52, 21, 0, 0.4);
 
-  /* Stroke widths — mirror Figma Thickness collection (t1, t2, focus-ring=t3) */
+  /* Stroke widths */
   --stroke-1:          1px;
   --stroke-2:          2px;
   --focus-ring-width:  3px;
@@ -326,7 +325,7 @@
      it under data-flourish="full". */
   --gradient-brand: none;
 
-  /* Added sprint 1 — Figma Theme collection alignment */
+  /* Added sprint 1 */
   --color-border-card:   var(--amber-12);   /* warm card emphasis border */
   --color-eyebrow-dash:  var(--amber-9);    /* eyebrow ::before dash */
   --color-bg-selected:   var(--amber-5);   /* selected fill — segmented chip + filter tag */
@@ -352,7 +351,7 @@
   --color-link-underline:  var(--amber-9);
   --color-border-hover:    var(--amber-9);
   --color-border-card:   var(--sand-6);    /* dark: step shifts 12→9 to read against sand-12 dark */
-  /* Dark mode selected fill — matches Figma color/bg-selected dark mode override.
+  /* Dark mode selected fill.
      Light mode: pale amber-4 (#ffec77). Dark mode: saturated amber-9 (#ffc53d). */
   --color-bg-selected:   var(--amber-9);
   /* Board-exact warm neutrals (7.9.1) — replaces the earlier nearest-Radix-step

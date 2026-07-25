@@ -1,18 +1,11 @@
 /* ============================================
    TYPOGRAPHY UTILITIES
    Composite text styles — atomic tokens (font-family/*, --text-*)
-   assembled into utility classes that mirror the named text styles
-   in the Figma Theme file. Apply by class on elements that need to
-   match a Figma text style; standard headings continue to use the
+   assembled into named utility classes. Apply by class on elements that
+   need a specific text style; standard headings continue to use the
    cascade in base.css.
 
-   Sizes track the existing codebase scale via --text-* tokens.
-
-   Note: Figma's atomic Typography variable scale (scale/md=20,
-   scale/lg=27, scale/xl=33, scale/2xl=39, scale/3xl=48, scale/4xl=64)
-   does NOT match this codebase scale — it's a separate in-flight scale
-   in Figma that hasn't been wired into the compound text styles yet.
-   Realignment is a future sprint, not this one.
+   Sizes track the --text-* scale in tokens.css.
    ============================================ */
 
 /* ── Headings (Source Sans 3, regular) ─────────────── */

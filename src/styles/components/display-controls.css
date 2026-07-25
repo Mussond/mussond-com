@@ -6,10 +6,9 @@
    (panel) and stacked full-width rows (drawer).
    Pattern: hidden native radios + visible chip
    labels with :has(input:checked) and :has(input:
-   focus-visible). Translucent surface in panel
-   variant follows Figma's Radix-contrastFixes
-   sand-surface tokens, inlined per html.dark/light
-   for predictable cascade.
+   focus-visible). The panel variant's translucent
+   sand surface is inlined per html.dark/light for
+   predictable cascade.
    ============================================ */
 
 .display-controls__group {
@@ -49,7 +48,7 @@
   background: var(--color-bg-segment);  /* light sand-surface */
   border: var(--stroke-1) solid var(--color-action-border);
   border-radius: var(--radius-pill);
-  gap: var(--space-p6);  /* 24px — matches Figma spacing/p6 */
+  gap: var(--space-p6);
   overflow: visible;  /* let chips grow past the bar's edge cleanly */
 }
 
@@ -79,7 +78,7 @@ html.dark .display-controls__segment {
               box-shadow var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
-/* Hover state per Figma node 28:1545:
+/* Hover state:
    2px sand-12 border, cream decorative bg, tight drop shadow.
    Padding compensates the +1px border so the label doesn't shift.
    Font weight bumps to 600 to match the checked state visually. */
@@ -99,8 +98,8 @@ html.dark .display-controls__segment {
 }
 
 /* Dark mode selected chip — saturated amber-9 fill with amber-9 border
-   so the border merges into the fill (per Figma dark spec). Light mode
-   keeps the pale-amber + sand-12-border treatment from the rule above. */
+   so the border merges into the fill. Light mode keeps the pale-amber +
+   sand-12-border treatment from the rule above. */
 html.dark .display-controls__chip:has(input:checked) {
   border-color: var(--color-bg-selected);
 }
@@ -124,8 +123,8 @@ html.dark .display-controls__chip:not(:has(input:checked)) {
 
 /* ============================================
    MOTION — grow on unchecked chip hover
-   Per Figma 28:1545: chip rises on hover, paired with
-   the drop shadow + 2px border + cream bg. Uses the pill
+   The chip rises on hover, paired with the drop
+   shadow + 2px border + cream bg. Uses the pill
    scale (1.08) since the chip is a pill-shaped control.
    Drawer variant is a stacked full-width row — grow would
    feel wrong, so panel-only.
