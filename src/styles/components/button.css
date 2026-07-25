@@ -14,9 +14,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.8125rem 1.875rem; /* 13px 30px — board 5c/5a */
+  padding: var(--space-p3) var(--space-p8);
   border: 1.5px solid transparent;
-  border-radius: var(--radius-leaf-shell);
+  border-radius: var(--radius-c6);
   background: var(--color-action-bg);
   color: var(--color-action-text);
   font-family: var(--font-sans);
@@ -58,7 +58,7 @@
    the pill edge when it slides forward. */
 .btn--has-icon {
   gap: var(--space-p2);
-  padding-right: 1.25rem;
+  padding-right: var(--space-p6);
 }
 
 .btn__icon {
@@ -84,7 +84,7 @@
 .btn:hover,
 .btn:active {
   border-color: var(--color-border-hover);
-  border-radius: var(--radius-leaf-shell-flip);
+  border-radius: var(--radius-c6-flip);
   text-decoration: none;
 }
 
@@ -99,7 +99,7 @@
 .btn:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-leaf-shell-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 /* ============================================
@@ -197,7 +197,7 @@
    ============================================ */
 
 .btn--utility {
-  padding: 0.375rem 0.875rem;
+  padding: var(--space-p2) var(--space-p4);
   background: transparent;
   border-style: dashed;
   border-color: var(--color-border-base);
@@ -217,7 +217,7 @@
 .btn--utility:active {
   border-style: solid;
   border-color: var(--color-action-border);
-  padding: calc(0.375rem - 1px) calc(0.875rem - 1px);
+  padding: calc(var(--space-p2) - var(--stroke-1)) calc(var(--space-p4) - var(--stroke-1));
 }
 
 [data-flourish="full"]:not([data-contrast="high"]) .btn--utility {
@@ -226,5 +226,5 @@
 
 [data-contrast="high"] .btn--utility:hover,
 [data-contrast="high"] .btn--utility:active {
-  padding: 0.375rem 0.875rem;
+  padding: var(--space-p2) var(--space-p4);
 }

@@ -61,7 +61,7 @@ interface StateResult {
    * expected    — violations in Raw flourish (by design — the stylesheet
    *               is disabled entirely, so axe scores the bare UA render;
    *               not a bug)
-   * unexpected  — violations in Full or Reduced flourish (needs follow-up)
+   * unexpected  — violations in Full or Minimal flourish (needs follow-up)
    */
   classification: 'clean' | 'expected' | 'unexpected';
   screenshotPath: string;
@@ -92,7 +92,7 @@ test.describe('Contrast matrix — 108 states', () => {
     console.log(`States tested:              ${allResults.length} of 108`);
     console.log(`Clean (no violations):      ${clean.length}`);
     console.log(`Expected (Raw flourish):    ${expected.length}`);
-    console.log(`Unexpected (Full/Reduced):  ${unexpected.length}`);
+    console.log(`Unexpected (Full/Minimal):  ${unexpected.length}`);
 
     if (unexpected.length > 0) {
       console.log('\n--- Unexpected violations — log as follow-up items ---');
@@ -103,7 +103,7 @@ test.describe('Contrast matrix — 108 states', () => {
         }
       }
     } else {
-      console.log('\nNo unexpected violations. Full and Reduced flourish states are clean.');
+      console.log('\nNo unexpected violations. Full and Minimal flourish states are clean.');
     }
 
     console.log(`\nFull results written to: ${outPath}`);

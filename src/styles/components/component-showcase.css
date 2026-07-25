@@ -3,10 +3,27 @@
    Framed surface used to preview components in isolation.
    ============================================ */
 
+/* ── Heading rhythm ─────────────────────────────────────────────
+   base.css zeroes every margin, and this page's headings sit outside
+   .prose — so they had no top margin at all and an h2 section break
+   read identically to an h3. Values match .prose's (prose.css) rather
+   than inventing a second rhythm: the guide and log pages this page
+   sits alongside in the footer already use those.
+   Scoped to .component-index (on this page's <main>) because
+   .page-content is on every landing and detail page too. */
+
+.component-index h2 {
+  margin-block: var(--space-p12) var(--space-p4);
+}
+
+.component-index h3 {
+  margin-block: var(--space-p8) var(--space-p3);
+}
+
 .component-meta {
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
-  margin: 0 0 var(--space-p8);
+  margin-block-end: var(--space-p8);
   max-width: 68ch;
 }
 
@@ -37,24 +54,24 @@
 .component-meta a:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
-  border-radius: var(--radius-leaf-link);
+  border-radius: var(--radius-c3);
 }
 
 .component-meta__list {
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
   max-width: 68ch;
-  margin: 0 0 var(--space-p8);
-  padding-left: 1.5rem;
+  margin-block-end: var(--space-p8);
+  padding-left: var(--space-p6);
   list-style: disc;
 }
 
 .component-meta__list li {
-  margin-bottom: 0.3rem;
+  margin-bottom: var(--space-p1);
 }
 
 .component-showcase {
-  margin-block: 0 var(--space-p8);
+  margin-block-end: var(--space-p8);
   padding: var(--space-p8);
   border: 1px solid var(--color-border-base);
   border-radius: var(--radius-card);
@@ -74,17 +91,17 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
-  margin: var(--space-p6) 0 var(--space-p2);
+  margin-block: var(--space-p6) var(--space-p2);
   width: 100%;
 }
 
 .component-showcase__caption:first-child {
-  margin-top: 0;
+  margin-top: var(--space-p0);
 }
 
 /* Strip the Hero's outer padding inside the showcase frame. */
 .component-showcase .hero {
-  padding-block: 0;
+  padding-block: var(--space-p0);
 }
 
 /* ============================================
@@ -97,8 +114,10 @@
 .component-tag {
   display: inline-flex;
   align-items: center;
-  margin-inline-start: 0.5rem;
-  padding: 0.15em 0.55em;
+  margin-inline-start: var(--space-p2);
+  /* Deliberately tighter than an interactive control: this is an inline
+     badge sitting inside a heading. */
+  padding: var(--space-p1) var(--space-p2);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-base);
   background: var(--color-bg-tag);

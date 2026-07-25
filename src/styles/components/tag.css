@@ -7,7 +7,9 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.2em 0.65em;
+  /* Deliberately tighter than the interactive tag variants below: this
+     is a decorative text label, not a control. */
+  padding: var(--space-p1) var(--space-p2);
   border-radius: var(--radius-pill);
   background-color: var(--color-bg-tag);
   border: 1px solid var(--color-border-base);
@@ -24,7 +26,7 @@
    Strips the pill (no background, no border, no padding) so the tags
    read as an inline dotted row, same weight as the meta line above. */
 .tag--xs {
-  padding: 0;
+  padding: var(--space-p0);
   background: transparent;
   border: 0;
   font-size: var(--text-xs);
@@ -38,7 +40,7 @@
 
 .card__tags--xs .tag--xs + .tag--xs::before {
   content: "·";
-  margin: 0 0.4em;
+  margin-inline: var(--space-p1);
   opacity: 0.6;
 }
 
@@ -46,10 +48,10 @@
    Sentence-case, body font, alternating leaf-tag radius per
    sibling — same shape-alternation convention as row cards. */
 .tag--pill {
-  padding: 0.3125rem 0.875rem; /* 5px 14px — board 4b/5b */
+  padding: var(--space-p2) var(--space-p4);
   background-color: var(--color-bg-tag-accent);
   border: 0;
-  border-radius: var(--radius-leaf-tag);
+  border-radius: var(--radius-c3);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -59,14 +61,14 @@
 }
 
 .tag--pill:nth-child(even) {
-  border-radius: var(--radius-leaf-tag-flip);
+  border-radius: var(--radius-c3-flip);
 }
 
 /* Interactive filter button — Guides page toggles.
    Board 5c "Display toggle" chip: borderless text at rest, growing
    amber underline + radius flip on hover — same leaf-chip mechanic
-   as the footer DisplayControlsV2 (shares its radius/underline
-   tokens, board-exact 14px inset). Pressed state fills directly. */
+   as the footer DisplayControlsV2, and shares its radius, padding and
+   underline inset. Pressed state fills directly. */
 .tag--filter {
   position: relative;
   font-family: inherit;
@@ -77,11 +79,11 @@
   background-color: transparent;
   background-image: linear-gradient(var(--color-link-underline), var(--color-link-underline));
   background-size: 0% 2px;
-  background-position: 14px calc(100% - 4px);
+  background-position: var(--space-p3) calc(100% - 4px);
   background-repeat: no-repeat;
-  padding: 6px 14px;
+  padding: var(--space-p2) var(--space-p3);
   border: 0;
-  border-radius: var(--radius-leaf-chip);
+  border-radius: var(--radius-c4);
   color: inherit;
   cursor: pointer;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
@@ -98,8 +100,8 @@
    toggle" chip mechanic; unselected only, matches the pressed/
    selected state having no hover feedback below). */
 .tag--filter:not([aria-pressed="true"]):hover {
-  background-size: calc(100% - 28px) 2px;
-  border-radius: var(--radius-leaf-chip-flip);
+  background-size: calc(100% - (2 * var(--space-p3))) 2px;
+  border-radius: var(--radius-c4-flip);
 }
 
 /* Selected state — filled directly, no hover feedback (board 5c
@@ -116,7 +118,7 @@
 .tag--filter:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-leaf-chip);
+  border-radius: var(--radius-c4);
 }
 
 @media (prefers-reduced-motion: no-preference) {

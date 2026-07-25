@@ -4,7 +4,7 @@
 
 .back-link {
   display: inline-block;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-p8);
   font-size: var(--text-sm); /* 14px — board 4b */
   font-weight: 700;
   color: var(--color-text-primary);
@@ -26,5 +26,5 @@
 .back-link:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
-  border-radius: var(--radius-leaf-link);
+  border-radius: var(--radius-c3);
 }

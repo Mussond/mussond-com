@@ -14,8 +14,8 @@
   flex-direction: column;
   gap: var(--space-p3);
   list-style: none;
-  padding: 0;
-  margin: 0;
+  padding: var(--space-p0);
+  margin: var(--space-p0);
 }
 
 /* ── Card shell ─────────────────────────────────────────────── */
@@ -23,34 +23,44 @@
 .guide-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* body | meta | arrow — meta is conditional, the arrow always renders */
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: var(--space-p6);
   width: 100%;
-  padding: 18px var(--space-p6);
+  padding: var(--space-p6);
   border: 1.5px solid var(--color-border-base);
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
   background: var(--color-bg-card);
   text-decoration: none;
   color: inherit;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
-              border-color var(--hover-grow-duration) var(--hover-grow-easing);
+              border-color var(--hover-grow-duration) var(--hover-grow-easing),
+              border-width var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
 .guide-card-feed > li:nth-child(even) .guide-card {
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 .guide-card:hover,
 .guide-card:focus-visible {
   text-decoration: none;
   border-color: var(--color-border-hover);
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Hover thickens the keyline; focus leaves it alone because the 3px
+   outline is already carrying that signal. box-sizing: border-box means
+   the outer box holds still — see case-study-card.css. */
+.guide-card:hover {
+  border-width: var(--stroke-2);
 }
 
 .guide-card-feed > li:nth-child(even) .guide-card:hover,
 .guide-card-feed > li:nth-child(even) .guide-card:focus-visible {
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
 }
 
 .guide-card:focus-visible {
@@ -63,7 +73,7 @@
 .guide-card__body {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-p1);
   min-width: 0;
 }
 
@@ -73,14 +83,14 @@
   font-size: var(--text-md);
   line-height: 1.3;
   color: var(--color-text-primary);
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .guide-card__description {
   font-size: var(--text-base);
   color: var(--color-text-secondary);
   line-height: 1.5;
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 /* ── Meta — date · read time ───────────────────────────────── */
@@ -112,6 +122,7 @@
 [data-contrast="high"] .guide-card:focus-visible {
   border-color: var(--color-focus-ring);
   outline-color: var(--color-focus-ring);
+  box-shadow: none;
 }
 
 /* ── Motion guard ───────────────────────────────────────────── */
@@ -123,14 +134,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* No radius-flip motion — keyline + broader shadow carry the lift,
+     matching .cs-card's guard. */
   .guide-card:hover,
   .guide-card:focus-visible {
-    border-radius: var(--radius-leaf-card);
+    border-radius: var(--radius-c6);
+    box-shadow: var(--shadow-card-hover-no-motion);
   }
 
   .guide-card-feed > li:nth-child(even) .guide-card:hover,
   .guide-card-feed > li:nth-child(even) .guide-card:focus-visible {
-    border-radius: var(--radius-leaf-card-flip);
+    border-radius: var(--radius-c6-flip);
   }
 }
 
@@ -150,8 +164,20 @@
 /* ── Responsive ─────────────────────────────────────────────── */
 
 @media (max-width: 720px) {
+  /* Body spans a full row; meta and arrow share the row beneath it
+     rather than stacking into three rows. justify-self keeps the arrow
+     right-aligned even on the cards that render no meta line. */
   .guide-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
     row-gap: var(--space-p2);
+  }
+
+  .guide-card__body {
+    grid-column: 1 / -1;
+  }
+
+  .guide-card .card-arrow {
+    grid-column: -2;
+    justify-self: end;
   }
 }

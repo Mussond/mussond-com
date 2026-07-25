@@ -1,4 +1,6 @@
 ---
+import CardArrow from './CardArrow.astro';
+
 interface Props {
   href: string;
   title: string;
@@ -24,4 +26,5 @@ const metaLine = metaParts.join(' · ');
     {description && <p class="guide-card__description">{description}</p>}
   </div>
   {metaLine && <span class="guide-card__meta">{metaLine}</span>}
+  <CardArrow />
 </a>

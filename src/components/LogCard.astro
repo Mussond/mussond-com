@@ -1,4 +1,6 @@
 ---
+import CardArrow from './CardArrow.astro';
+
 interface Props {
   href: string;
   title: string;
@@ -21,16 +23,14 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
   <div class="log-card__body">
     <Heading class="log-card__title">
       {title}
-      {external && (
-        <span class="log-card__external-icon" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-          </svg>
-        </span>
-        <span class="visually-hidden"> (opens in new tab)</span>
-      )}
+      {/* The visible off-site cue moved to the trailing CardArrow so all
+          three card types share one arrow position. This text stays here,
+          inside the heading, because it — not the icon — is what tells
+          screen-reader users the link leaves the site. */}
+      {external && <span class="visually-hidden"> (opens in new tab)</span>}
     </Heading>
     {description && <p class="log-card__description">{description}</p>}
   </div>
   {year && <span class="log-card__meta">{year}</span>}
+  <CardArrow external={external} />
 </a>

@@ -39,9 +39,15 @@ const contrastOptions = [
   { value: 'system', label: 'System' },
 ];
 
+// The stored value stays 'reduced' — it's the localStorage key, the
+// data-flourish attribute value, and what the CSS and tests key off.
+// Only the visible label changed to "Minimal", which describes what the
+// mode does without colliding with prefers-reduced-motion in the reader's
+// head. display-controls.ts maps value → label for the aria-live line so
+// screen-reader users hear the same word sighted users read.
 const flourishOptions = [
   { value: 'full', label: 'Full' },
-  { value: 'reduced', label: 'Reduced' },
+  { value: 'reduced', label: 'Minimal' },
   { value: 'raw', label: 'Raw' },
 ];
 ---

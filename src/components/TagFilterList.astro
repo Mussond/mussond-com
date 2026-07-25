@@ -19,7 +19,7 @@ const { tags, listId } = Astro.props;
   .tag-filter {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-p2);
   }
 
   /* Space between filter group and the card list that follows.
@@ -30,7 +30,7 @@ const { tags, listId } = Astro.props;
      grid, which doesn't exist on this page. */
   :global(.tag-filter ~ .card-list),
   :global(.tag-filter ~ .guide-card-feed) {
-    margin-top: 2.5rem;
+    margin-top: var(--space-p12);
   }
 
   :global(.card-list__item[hidden]) {

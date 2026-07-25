@@ -37,6 +37,18 @@ function getStoredFlourish(): FlourishChoice {
     : resolveDefaultFlourish();
 }
 
+// Flourish is the one control whose visible label differs from its stored
+// value — 'reduced' is announced and captioned as "Minimal" (see the note
+// in DisplayControlsV2.astro). Without this map the aria-live line and v1's
+// visible "Currently: …" caption would say "reduced" while the chip beside
+// them reads "Minimal". Theme and contrast need no map; their labels are
+// their values, title-cased by CSS.
+const FLOURISH_LABELS: Record<FlourishChoice, string> = {
+  full: 'Full',
+  reduced: 'Minimal',
+  raw: 'Raw',
+};
+
 function getEffectiveTheme(): 'light' | 'dark' {
   return html.classList.contains('dark') ? 'dark' : 'light';
 }
@@ -107,7 +119,7 @@ function syncInstance(root: HTMLElement) {
       : contrast;
   }
   if (flourishLive) {
-    flourishLive.textContent = flourish;
+    flourishLive.textContent = FLOURISH_LABELS[flourish];
   }
 }
 

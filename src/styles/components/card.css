@@ -4,8 +4,8 @@
 
 .card-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
+  padding: var(--space-p0);
+  margin: var(--space-p0);
   display: grid;
   grid-auto-rows: 1fr;
   gap: var(--space-p4);
@@ -20,13 +20,14 @@
   grid-template-columns: 160px 1fr;
   gap: var(--space-p8);
   border: 1.5px solid var(--color-border-base);
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
   background: var(--color-bg-card);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
-              border-color var(--hover-grow-duration) var(--hover-grow-easing);
+              border-color var(--hover-grow-duration) var(--hover-grow-easing),
+              border-width var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
 .card--no-image {
@@ -41,11 +42,19 @@
    the rest-state border/radius, outline alone carries the signal. */
 .card:hover {
   border-color: var(--color-border-hover);
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-width: var(--stroke-2);
+  border-radius: var(--radius-c8-flip);
   box-shadow: var(--shadow-card-hover);
 }
 
+/* The outline and offset are declared here rather than inherited from
+   base.css's `a:focus-visible`, which also forces --radius-c3
+   (the 12px/5px text-link shape) — on a card that overrode the leaf
+   radius with a text-link one for the duration of the focus. */
 .card:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-c8);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -57,8 +66,11 @@
   height: 100%;
 }
 
+/* No inline-start padding: the image sits flush against this edge, so
+   the grid gap is the only separation wanted there. */
 .card__content {
-  padding: var(--space-p6) var(--space-p4) var(--space-p6) 0;
+  padding-block: var(--space-p6);
+  padding-inline-end: var(--space-p4);
 }
 
 .card__title {
@@ -75,7 +87,7 @@
 .card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-p2);
 }
 
 @media (max-width: 800px) {
@@ -128,7 +140,7 @@
 
   .card:hover,
   .card:focus-visible {
-    border-radius: var(--radius-leaf-card-alt);
+    border-radius: var(--radius-c8);
     box-shadow: var(--shadow-card-hover-no-motion);
   }
 }

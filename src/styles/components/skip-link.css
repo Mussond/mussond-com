@@ -7,7 +7,7 @@
   top: -100%;
   left: 0;
   z-index: 200;
-  padding: 0.75rem 1.25rem;
+  padding: var(--space-p3) var(--space-p6);
   background: var(--color-text-primary);
   color: var(--color-bg-base);
   font-weight: 600;

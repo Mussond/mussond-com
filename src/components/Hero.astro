@@ -48,20 +48,28 @@ import Button from './Button.astro';
 </script>
 
 <style>
+  /* 48px above the eyebrow row, not the old 24px: the floating header
+     bar sits directly over this and 24px read as crowding it. The
+     homepage is the only <main> without .page-content, so this padding
+     is what sets its top inset — 48px rather than .page-content's 96px
+     because the hero opens on a small eyebrow line, not a 49px h1, so
+     it lands at the same optical height as the landing pages. */
   .hero {
-    padding-block: 1.5rem 2.5rem;
+    padding-block: var(--space-p12);
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--space-p6);
   }
 
+  /* Spaced by the parent's gap alone. It used to carry its own
+     margin-bottom on top of that, so this one row sat 28px from the H1
+     while every other hero child sat 20px from its neighbour. */
   .hero__eyebrow-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: var(--space-p4);
     flex-wrap: wrap;
-    margin-bottom: 0.5rem;
   }
 
   /* Role eyebrow — amber tick + 14px sans uppercase, matches the
@@ -69,8 +77,8 @@ import Button from './Button.astro';
   .hero__role {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
-    margin: 0;
+    gap: var(--space-p3);
+    margin: var(--space-p0);
     font-family: var(--font-sans);
     font-size: var(--text-sm);
     font-weight: 600;
@@ -91,8 +99,8 @@ import Button from './Button.astro';
   .hero__shortcut-hint {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin: 0;
+    gap: var(--space-p2);
+    margin: var(--space-p0);
     color: var(--color-text-secondary);
     max-width: none;
   }
@@ -100,7 +108,7 @@ import Button from './Button.astro';
   .hero__kbd {
     display: inline-flex;
     align-items: center;
-    padding: 0.25rem 0.5rem;
+    padding: var(--space-p1) var(--space-p2);
     border: var(--stroke-1) solid var(--color-border-base);
     border-radius: var(--radius-r1);
     background: var(--color-bg-card);
@@ -118,7 +126,7 @@ import Button from './Button.astro';
     font-size: var(--text-3xl);
     line-height: 1.08;
     letter-spacing: -0.02em;
-    margin: 0;
+    margin: var(--space-p0);
     max-width: 22ch;
     text-wrap: pretty;
   }
@@ -135,7 +143,7 @@ import Button from './Button.astro';
   }
 
   .hero__lead {
-    margin: 0;
+    margin: var(--space-p0);
     font-size: var(--text-md);
     line-height: 1.5;
     color: var(--color-text-secondary);
@@ -146,7 +154,7 @@ import Button from './Button.astro';
     display: flex;
     align-items: center;
     gap: var(--space-p4);
-    margin-top: 0.5rem;
+    margin-top: var(--space-p2);
     flex-wrap: wrap;
   }
 

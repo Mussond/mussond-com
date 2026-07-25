@@ -1,43 +1,26 @@
 /* ============================================
    CASE STUDY LAYOUT
-   Detail-page chrome: logo tile + eyebrow header, stat tiles,
-   hero image, and prose overrides that widen the content column
-   against the default prose rules used on guide and log detail
-   pages. Board 4b (light) / 5b (dark).
+   Detail-page chrome: eyebrow header, stat tiles, hero image, and
+   prose overrides that widen the content column against the default
+   prose rules used on guide and log detail pages. Board 4b (light) /
+   5b (dark).
+
+   The 96px brand tile the boards placed left of the title is gone
+   (2026-07-25) — with it went the two-column .case-study__intro grid
+   and its .case-study__intro-body child, both of which existed only to
+   sit the tile beside the text. The header's children now stack
+   directly, each carrying its own margin.
    ============================================ */
 
 .case-study__header {
-  margin-bottom: 3rem;
-}
-
-.case-study__intro {
-  display: grid;
-  gap: 1.75rem;
-  align-items: start;
-}
-
-.case-study__intro--cover {
-  grid-template-columns: 96px 1fr;
-}
-
-.case-study__tile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 96px;
-  height: 96px;
-  border-radius: var(--radius-leaf-logo);
-  background: var(--card-bg);
-  color: var(--card-fg);
-  font-size: var(--text-base);
-  font-weight: 700;
+  margin-bottom: var(--space-p12);
 }
 
 .case-study__eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  margin: 0 0 0.75rem;
+  gap: var(--space-p3);
+  margin-block-end: var(--space-p3);
   font-size: var(--text-sm);
   font-weight: 600;
   text-transform: uppercase;
@@ -54,7 +37,7 @@
 }
 
 .case-study__header h1 {
-  margin: 0;
+  margin: var(--space-p0);
   font-size: var(--text-2xl);   /* 44px — case-study h1 (7.1 scale) */
   font-weight: 650;
   line-height: 1.1;
@@ -62,17 +45,17 @@
 }
 
 .case-study__lede {
-  margin: 1rem 0 0;
+  margin-block-start: var(--space-p4);
   color: var(--color-text-secondary);
   max-width: 52ch;
 }
 
-.case-study__intro-body .card__tags {
-  margin-top: 1.25rem;
+.case-study__header .card__tags {
+  margin-top: var(--space-p6);
 }
 
 .case-study__updated {
-  margin: 1rem 0 0;
+  margin-block-start: var(--space-p4);
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
@@ -83,9 +66,9 @@
 
 .case-study__stats {
   display: flex;
-  gap: 14px;
+  gap: var(--space-p4);
   flex-wrap: wrap;
-  margin: 3rem 0 0;
+  margin-block-start: var(--space-p12);
 }
 
 .case-study__stat {
@@ -93,14 +76,14 @@
   min-width: 8rem;
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.25rem;
-  padding: 1.375rem 1.75rem;
+  gap: var(--space-p1);
+  padding: var(--space-p6) var(--space-p8);
   background: var(--color-bg-stat);
   border-radius: var(--radius-r3);
 }
 
 .case-study__stat-label {
-  margin: 0;
+  margin: var(--space-p0);
   font-size: var(--text-sm);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -108,7 +91,7 @@
 }
 
 .case-study__stat-value {
-  margin: 0;
+  margin: var(--space-p0);
   font-size: var(--text-xl);
   font-weight: 650;
   line-height: 1.1;
@@ -116,9 +99,9 @@
 
 .case-study__hero {
   width: 100%;
-  border-radius: var(--radius-leaf-hero);
+  border-radius: var(--radius-c8);
   border: 1.5px solid var(--color-border-base);
-  margin: 3rem 0;
+  margin-block: var(--space-p12);
 }
 
 /* Wider column + more generous vertical rhythm for case studies. */
@@ -127,8 +110,8 @@
 }
 
 .case-study .prose h2 {
-  margin-top: 3.5rem;
-  margin-bottom: 1rem;
+  margin-top: var(--space-p12);
+  margin-bottom: var(--space-p4);
   font-size: var(--text-xl);   /* 32px — h2/stat values (7.1 scale) */
   font-weight: 650;
   letter-spacing: -0.01em;
@@ -140,7 +123,7 @@
   width: 1.5rem;
   height: var(--stroke-2);
   background: var(--color-eyebrow-dash);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-p3);
 }
 
 .case-study .prose a {
@@ -157,16 +140,6 @@
 }
 
 @media (max-width: 640px) {
-  .case-study__intro--cover {
-    grid-template-columns: 1fr;
-  }
-
-  .case-study__tile {
-    width: 64px;
-    height: 64px;
-    font-size: var(--text-sm);
-  }
-
   .case-study__stats {
     flex-direction: column;
   }

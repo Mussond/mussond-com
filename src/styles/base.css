@@ -4,12 +4,15 @@
 
 *, *::before, *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  margin: var(--space-p0);
+  padding: var(--space-p0);
 }
 
 html {
-  scroll-padding-top: 100px;
+  /* Clears the sticky header bar when an in-page anchor lands. Derived
+     from the header size rather than restated as a literal, so it can't
+     drift out of step with it. */
+  scroll-padding-top: calc(var(--site-header-block-size) + var(--space-p1));
   background-color: var(--color-bg-base);
 }
 
@@ -158,7 +161,7 @@ a:not([class]):hover {
 a:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
-  border-radius: var(--radius-leaf-link);
+  border-radius: var(--radius-c3);
 }
 
 @media (prefers-reduced-motion: no-preference) {

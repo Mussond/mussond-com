@@ -33,21 +33,27 @@
   position: relative;
   display: grid;
   border: 1.5px solid var(--color-border-card);
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
   background: var(--color-bg-card);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
-              border-color var(--hover-grow-duration) var(--hover-grow-easing);
+              border-color var(--hover-grow-duration) var(--hover-grow-easing),
+              border-width var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
 /* Keyline + shape flip on hover (board 5c "Card row"); focus keeps
-   the rest-state border/radius, outline alone carries the signal. */
+   the rest-state border/radius, outline alone carries the signal.
+   The keyline also thickens 1.5px → 2px. box-sizing: border-box
+   (base.css) means the card's outer box doesn't move — only its content
+   box shrinks 0.5px per side, which is imperceptible and, crucially,
+   can't nudge neighbouring rows. */
 .cs-card:hover {
   text-decoration: none;
   border-color: var(--color-border-hover);
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-width: var(--stroke-2);
+  border-radius: var(--radius-c8-flip);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -113,7 +119,7 @@
   color: inherit;
   align-self: flex-start;
   text-align: start;
-  margin: 0;
+  margin: var(--space-p0);
   position: relative;
   z-index: 1;
 }
@@ -128,7 +134,7 @@
   color: inherit;
   align-self: flex-end;
   text-align: end;
-  margin: 0;
+  margin: var(--space-p0);
   position: relative;
   z-index: 1;
 }
@@ -167,7 +173,7 @@
   font-weight: 400;
   line-height: 1.15;
   text-decoration: none;
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .cs-card--secondary .cs-card__title {
@@ -192,7 +198,7 @@
   font-size: var(--text-base);
   color: var(--color-text-secondary);
   max-width: 60ch;
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 /* ── Stats — horizontal pairs; value visually above label ────── */
@@ -201,8 +207,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-p2) var(--space-p8);
-  margin: var(--space-p2) 0 0;
-  padding: 0 0 var(--space-p2);
+  margin-block-start: var(--space-p2);
+  padding-block-end: var(--space-p2);
   border-block-end: 1px solid var(--color-border-base);
 }
 
@@ -211,7 +217,7 @@
 .cs-card__stat {
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.5rem;
+  gap: var(--space-p2);
 }
 
 .cs-card__stat-label {
@@ -221,7 +227,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-text-secondary);
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .cs-card__stat-value {
@@ -231,7 +237,7 @@
   font-size: var(--text-md);
   line-height: 1.1;
   color: var(--color-text-primary);
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 /* ── High contrast ───────────────────────────────────────────── */
@@ -258,14 +264,25 @@
 @media (prefers-reduced-motion: reduce) {
   /* No radius-flip motion — keyline + broader shadow carry the lift */
   .cs-card:hover {
-    border-radius: var(--radius-leaf-card-alt);
+    border-radius: var(--radius-c8);
     box-shadow: var(--shadow-card-hover-no-motion);
   }
 
   /* Row's even items rest at the flipped radius already — keep it
      on hover too, rather than snapping to the odd-item default above. */
   .cs-card-row-list > .cs-card--row:nth-child(even):hover {
-    border-radius: var(--radius-leaf-card-alt-flip);
+    border-radius: var(--radius-c8-flip);
+  }
+
+  /* Pin the tile at its rest diagonal for the same reason. */
+  .cs-card-row-list > .cs-card--row:hover .cs-card__row-tile,
+  .cs-card-row-list > .cs-card--row:focus-visible .cs-card__row-tile {
+    border-radius: var(--radius-c6);
+  }
+
+  .cs-card-row-list > .cs-card--row:nth-child(even):hover .cs-card__row-tile,
+  .cs-card-row-list > .cs-card--row:nth-child(even):focus-visible .cs-card__row-tile {
+    border-radius: var(--radius-c6-flip);
   }
 }
 
@@ -308,8 +325,8 @@
   grid-template-columns: 64px 1fr auto;
   align-items: center;
   gap: var(--space-p6);
-  padding: 20px var(--space-p6);
-  border-radius: var(--radius-leaf-card-alt);
+  padding: var(--space-p6);
+  border-radius: var(--radius-c8);
   /* Row's neutral card border (board 4a) differs from the amber-tinted
      --color-border-card used by the featured/secondary cover variants —
      override locally rather than touching the shared token. */
@@ -317,23 +334,28 @@
 }
 
 .cs-card-row-list > .cs-card--row:nth-child(even) {
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-radius: var(--radius-c8-flip);
 }
 
 .cs-card-row-list > .cs-card--row:hover,
 .cs-card-row-list > .cs-card--row:focus-visible {
-  border-radius: var(--radius-leaf-card-alt-flip);
+  border-radius: var(--radius-c8-flip);
 }
 
 .cs-card-row-list > .cs-card--row:nth-child(even):hover,
 .cs-card-row-list > .cs-card--row:nth-child(even):focus-visible {
-  border-radius: var(--radius-leaf-card-alt);
+  border-radius: var(--radius-c8);
 }
 
+/* The tile morphs with its card — at rest it sits on the same diagonal
+   as the card's own leaf, and on hover/focus it flips alongside it, so
+   the two shapes read as one gesture rather than a static square inside
+   a moving frame. */
 .cs-card__row-tile {
   width: 64px;
   height: 64px;
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
+  transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing);
   background: var(--card-bg, var(--color-bg-base));
   color: var(--card-fg, var(--color-text-primary));
   display: inline-flex;
@@ -346,13 +368,23 @@
 }
 
 .cs-card-row-list > .cs-card--row:nth-child(even) .cs-card__row-tile {
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
+}
+
+.cs-card-row-list > .cs-card--row:hover .cs-card__row-tile,
+.cs-card-row-list > .cs-card--row:focus-visible .cs-card__row-tile {
+  border-radius: var(--radius-c6-flip);
+}
+
+.cs-card-row-list > .cs-card--row:nth-child(even):hover .cs-card__row-tile,
+.cs-card-row-list > .cs-card--row:nth-child(even):focus-visible .cs-card__row-tile {
+  border-radius: var(--radius-c6);
 }
 
 .cs-card__row-body {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  gap: var(--space-p1);
   min-width: 0;
 }
 
@@ -360,12 +392,21 @@
   font-size: var(--text-md);
   font-weight: 600;
   line-height: 1.3;
-  margin: 0;
+  margin: var(--space-p0);
 }
 
 .cs-card__row-meta {
   font-size: var(--text-base);
   color: var(--color-text-secondary);
+}
+
+/* Year and arrow share one grid track so the year holds still while the
+   arrow sweeps (card-arrow.css) — putting them in separate tracks would
+   have the arrow's translate shunt the year leftward. */
+.cs-card__row-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-p2);
 }
 
 .cs-card__row-year {
@@ -386,7 +427,9 @@
     height: 48px;
   }
 
-  .cs-card__row-year {
+  /* No hover on touch, and no third grid track at this width — the
+     year and its arrow both drop. */
+  .cs-card__row-trail {
     display: none;
   }
 }

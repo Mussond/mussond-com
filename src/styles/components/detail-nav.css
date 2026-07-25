@@ -8,30 +8,31 @@
 .detail-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 4rem;
-  padding-top: 2rem;
+  gap: var(--space-p4);
+  margin-top: var(--space-p16);
+  padding-top: var(--space-p8);
   border-top: 1px solid var(--color-border-base);
 }
 
 .detail-nav__link {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  padding: 1.25rem 1.5rem;
+  gap: var(--space-p2);
+  padding: var(--space-p6);
   border: 1.5px solid var(--color-border-base);
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
   text-decoration: none;
   color: inherit;
   transition: border-radius var(--motion-leaf-duration) var(--motion-leaf-easing),
-              border-color var(--hover-grow-duration) var(--hover-grow-easing);
+              border-color var(--hover-grow-duration) var(--hover-grow-easing),
+              border-width var(--hover-grow-duration) var(--hover-grow-easing);
 }
 
 .detail-nav__link--next {
   grid-column: 2;
   align-items: flex-end;
   text-align: right;
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 .detail-nav__link:hover,
@@ -40,14 +41,20 @@
   text-decoration: none;
 }
 
+/* Hover thickens the keyline; focus leaves it to the outline. Matches
+   the row cards — see case-study-card.css. */
+.detail-nav__link:hover {
+  border-width: var(--stroke-2);
+}
+
 .detail-nav__link--prev:hover,
 .detail-nav__link--prev:focus-visible {
-  border-radius: var(--radius-leaf-card-flip);
+  border-radius: var(--radius-c6-flip);
 }
 
 .detail-nav__link--next:hover,
 .detail-nav__link--next:focus-visible {
-  border-radius: var(--radius-leaf-card);
+  border-radius: var(--radius-c6);
 }
 
 .detail-nav__link:focus-visible {

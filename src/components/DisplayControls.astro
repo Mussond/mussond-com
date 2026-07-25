@@ -24,9 +24,11 @@ const contrastOptions = [
   { value: 'system', label: 'System' },
 ];
 
+// Value stays 'reduced' (storage/attribute/CSS contract); label only.
+// See DisplayControlsV2.astro for the full note.
 const flourishOptions = [
   { value: 'full', label: 'Full' },
-  { value: 'reduced', label: 'Reduced' },
+  { value: 'reduced', label: 'Minimal' },
   { value: 'raw', label: 'Raw' },
 ];
 ---
