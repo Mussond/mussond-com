@@ -37,7 +37,7 @@
   background: var(--color-action-bg-hover);
   border-radius: inherit;
   transform: translateX(-100%);
-  transition: transform 0.25s ease-out 60ms;
+  transition: transform var(--motion-leaf-duration) ease-out var(--motion-delay-short);
 }
 
 .btn:hover::before,

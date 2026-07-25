@@ -373,7 +373,7 @@ html.dark .display-controls--drawer .display-controls__segment {
   border: var(--stroke-1) solid var(--color-action-border);
   background: transparent;
   box-sizing: border-box;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
+  transition: background var(--hover-grow-duration) ease, box-shadow var(--hover-grow-duration) ease;
 }
 
 .drawer-controls__option:has(input:checked) {

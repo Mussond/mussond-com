@@ -68,7 +68,7 @@ body > .site-footer {
 
 @media (prefers-reduced-motion: no-preference) {
   body {
-    animation: fadeIn 0.8s ease-out;
+    animation: fadeIn var(--motion-page-duration) ease-out;
   }
 }
 

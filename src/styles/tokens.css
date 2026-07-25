@@ -269,6 +269,13 @@
   --hover-grow-duration:   200ms;
   --hover-grow-easing:     cubic-bezier(0.2, 0, 0, 1);
 
+  /* Short delay ahead of the leaf sweep fill (button hover). */
+  --motion-delay-short: 60ms;
+
+  /* Page-load fade (base.css). Distinct from the interaction timings
+     above — this runs once, not on hover/focus. */
+  --motion-page-duration: 800ms;
+
   /* Underline sweep — linear-gradient pseudo-underline that animates
      from 0% to 100% width on hover/focus. Replaces the old left-to-right
      full-surface sweeps. Composes with the grow scale: motion users get
