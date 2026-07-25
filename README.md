@@ -25,6 +25,16 @@ npm run build      # production build to ./dist/
 npm run preview    # preview the build locally
 ```
 
+## Spacing tokens
+
+Every padding, margin and gap in `src/` resolves to a token — a `--space-*` step for layout, or a `--pad-*` pair for interactive-control padding. No literals. The scale is nine steps, `pN` where N × 4px = the value; the reasoning and the full table are in `tokens.css`.
+
+```sh
+npm run check:spacing
+```
+
+Exits non-zero on a hard-coded value, so it can gate CI. It allows `0` and `1px` — a zero, and the 1px a control shaves off each axis to compensate a 2px hover border. Add a step or round onto an existing one rather than reaching for a literal.
+
 ## Accessibility
 
 This site targets WCAG 2.2 AA conformance. Known issues and the accessibility statement are at [mussond.com/about-this-site](https://mussond.com/about-this-site).
