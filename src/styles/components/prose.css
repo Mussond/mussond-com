@@ -89,7 +89,7 @@
 }
 
 .prose blockquote {
-  border-left: 4px solid var(--color-text-secondary);
+  border-left: var(--stroke-3) solid var(--color-text-secondary);
   padding-left: var(--space-p6);
   margin-left: var(--space-p0);
   margin-bottom: var(--space-p4);
@@ -108,7 +108,7 @@
 .prose td {
   text-align: left;
   padding: var(--space-p2) var(--space-p3);
-  border: 1px solid currentColor;
+  border: var(--stroke-1) solid currentColor;
 }
 
 .prose th {
@@ -118,7 +118,7 @@
 .prose img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-r2);
   margin-block: var(--space-p6);
 }
 

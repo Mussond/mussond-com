@@ -29,7 +29,7 @@
    crowding it. */
 .display-controls-v2--footer {
   padding-block: var(--space-p8);
-  border-bottom: 1.5px solid var(--color-footer-divider);
+  border-bottom: var(--stroke-1-5) solid var(--color-footer-divider);
 }
 
 .display-controls-v2__label {

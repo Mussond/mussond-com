@@ -11,7 +11,7 @@
   gap: var(--space-p4);
   margin-top: var(--space-p16);
   padding-top: var(--space-p8);
-  border-top: 1px solid var(--color-border-base);
+  border-top: var(--stroke-1) solid var(--color-border-base);
 }
 
 .detail-nav__link {
@@ -19,7 +19,7 @@
   flex-direction: column;
   gap: var(--space-p2);
   padding: var(--space-p6);
-  border: 1.5px solid var(--color-border-base);
+  border: var(--stroke-1-5) solid var(--color-border-base);
   border-radius: var(--radius-c6);
   text-decoration: none;
   color: inherit;

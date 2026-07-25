@@ -9,7 +9,7 @@
 .stat-block {
   margin-block: var(--space-p12);
   padding-top: var(--space-p6);
-  border-top: 2px solid var(--color-border-base);
+  border-top: var(--stroke-2) solid var(--color-border-base);
 }
 
 .stat-block__heading {
