@@ -33,3 +33,11 @@ playwright-report/
 
 # private planning pointer — never publish to the public repo
 CLAUDE.md
+
+# unfinished content — drafts are live collection entries locally (they must
+# satisfy the schema or the build breaks) but must never reach the public repo.
+# Flat `_draft-` filename prefix, NOT a _drafts/ subfolder: the collection
+# routes are `[id].astro`, a single segment, so a nested id containing a slash
+# fails the build with "Missing parameter: id". See ADR 0009.
+# Promote a draft by removing the `_draft-` prefix.
+src/content/*/_draft-*
