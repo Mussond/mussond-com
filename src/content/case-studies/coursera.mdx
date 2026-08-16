@@ -5,13 +5,12 @@ tags: ["Components design", "Bi-directional & RTL", "Accessibility", "DesignOps"
 cardTags: ["Bi-directional & RTL", "Accessibility"]
 date: 2021-01-01
 coverImage: "/images/case-studies/coursera_case_study_hero.svg"
-cardImage: "/images/case-studies/coursera_cover.svg"
 cover:
   slug: coursera
   brand: "Coursera"
   tag: "COU"
   label: "Design System at scale"
-  meta: "2021 · Design system"
+  meta: "2020 to 2021 · Design system"
 stats:
   - label: "Easier design and build"
     value: "73%"
@@ -23,9 +22,11 @@ import StatBlock from '../../components/StatBlock.astro';
 
 ## Summary
 
-Created a design system with embedded WCAG 2.2 AA accessibility standards to amplify usability.
+Coursera had no shared component library. Every product team built its own controls, so the same interface element behaved differently depending on which part of the product a learner was in.
 
-Designed responsive, multi-lingual components with usage rules, behaviours, and variants.
+Three problems made that repetition expensive. Coursera teaches in many languages, so every team that built a control had to make it work beyond English, including in languages that read right to left. Coursera sells to United States institutions, which brings obligations under the Americans with Disabilities Act (ADA) and its Section 508 amendment — accessibility added late, team by team, was never going to satisfy that. And Coursera runs more than one brand and puts client branding on catalogues, so theming came up again with every new surface.
+
+A first design system had to answer all three at once.
 
 <StatBlock
   heading="At a glance"
@@ -38,15 +39,79 @@ Designed responsive, multi-lingual components with usage rules, behaviours, and 
   caption="System survey, June 2021"
 />
 
+{/* TODO — REPAIR, NEEDS DAVE. The 0.34% retention figure (here and in the `stats`
+    frontmatter) has no reference point a stranger can scale, and decimals are for
+    money only under the copy guide. Left in place deliberately rather than deleted
+    silently — it is a real result. See question 3 in the project context folder's
+    docs/coursera-retrofit-questions.md. */}
+
 ## My role and team
 
-Principal Product Designer leading the design system architecture and technical direction of Coursera's first design system. Setting objectives and roadmaps and delivering the day-to-day design assets.
+I was Principal Product Designer on the system for 14 months, from 2020 to 2021. I split the role: 80% co-leading the system — its architecture, technical direction, objectives, roadmap, and the day-to-day design assets — and 20% as accessibility lead.
 
-Part of the system leadership group with a Product Manager, Principal Visual Designer, and Lead Engineer.
+We ran the system from a leadership group of four: a Product Manager, a Principal Visual Designer, a Lead Engineer, and me. Within that group I took accessibility, the operating practices, and the backlog.
 
-Took the lead on embedding accessibility, setting up operating practices, and managing the backlog.
+The full agile team added three React front-end engineers, two mid-level component designers, and a content designer for 30% of their time. An engineering manager, a product manager, and a design director worked with us part-time.
 
-The full agile team included three React front-end engineers, two component designers (mid-level), and in part-time roles: an engineering manager, product manager, and design director.
+## What I did
+
+I built WCAG 2.1 and 2.2 level AA accessibility into each component as it was designed, rather than auditing it in afterwards, and I wrote the usage rules, behaviours, and variants that shipped with each one.
+
+I designed the components to be responsive and to work in more than one language, with bi-directional layouts and right-to-left support, so a team shipping a right-to-left language used the same component as a team shipping English.
+
+I built theming into the system so Coursera's own brands and its client-branded surfaces drew on one component set instead of forking it.
+
+I led accessibility across the programme. That meant embedding it in the components and introducing delivery practices for product teams, because a component can only make the accessible option available — the team using it still has to take that option.
+
+I set up the operating practices for the system and managed the backlog.
+
+{/* TODO — BLOCKED ON DAVE, DO NOT PUBLISH INVENTED COPY HERE.
+
+    ## Approach
+
+    No source material survives for this section. The 2025 Google Doc
+    ("Coursera design system", doc_id 1eTIhqil0CDWdUMKf-faZ20x9yKT8noxMOkbovrqsPkg)
+    has an `## Approach` heading, but the text under it is the My-role-and-team
+    copy pasted into the wrong section, not approach material. The two Notion
+    exports have no Approach heading at all. ADR 0008 records this as an accepted
+    cost of the template.
+
+    See questions 1a-1d in the project context folder's
+    docs/coursera-retrofit-questions.md. */}
+
+## Goals
+
+We set out to:
+
+- raise design quality across the whole company
+- design responsive components that hold up in more than one language
+- embed digital accessibility in the components, and introduce delivery practices so products meet United States ADA Section 508 law — we measured this as WCAG 2.1 and 2.2 level AA
+- support bi-directional layouts, including right to left
+- include themes for Coursera's own brands and for client branding
+
+{/* TODO — BLOCKED ON DAVE, DO NOT PUBLISH INVENTED COPY HERE.
+
+    ## Challenges
+
+    Near-empty. Both Notion exports carry a "Challenges to navigate" heading whose
+    only content is the placeholder word "challenge". The Google Doc's overview
+    table has one real line, and it is the whole of the surviving source:
+
+        Key challenge: Managing upward and stakeholder education
+
+    That names the challenge but not the substance — who, what they did not
+    understand, what it cost, and what changed. The copy guide is explicit that
+    this section is not the place for "there were some stakeholder alignment
+    issues", so it stays empty until Dave supplies the specifics.
+
+    See questions 2a-2d in the project context folder's
+    docs/coursera-retrofit-questions.md. */}
+
+## Outcomes
+
+The system survey in June 2021 found 73% of Coursera designers saying the system made design and build easier, and engineers reporting 78% efficiency gains in their own work. Accessibility hotspots fell by 30%. One sub-team measured a 0.34% improvement in learner retention.
+
+The system held together because design and engineering co-led it. A Product Manager, a Principal Visual Designer, a Lead Engineer, and I set direction as a group, so a component decision didn't have to survive a handover before it could be built. I would structure the next one the same way.
 
 ## Documentation examples
 
